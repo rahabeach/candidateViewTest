@@ -1,0 +1,1512 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="utf-8" />
+<title>Talent Intelligence — Recruiter Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css">
+<script src="https://code.iconify.design/iconify-icon/1.0.8/iconify-icon.min.js"></script>
+<style>
+/* =====================================================================
+   Talent Intelligence — Recruiter Dashboard
+   Larkon design system (matches Candidate View v4)
+   ===================================================================== */
+:root {
+  --bs-primary: #ff6c2f;          --bs-primary-rgb: 255,108,47;
+  --bs-secondary: #5d7186;        --bs-secondary-rgb: 93,113,134;
+  --bs-success: #22c55e;          --bs-success-rgb: 34,197,94;
+  --bs-warning: #f9b931;          --bs-warning-rgb: 249,185,49;
+  --bs-danger:  #ef5f5f;          --bs-danger-rgb: 239,95,95;
+  --bs-info:    #4ecac2;          --bs-info-rgb: 78,202,194;
+  --bs-light:   #eef2f7;          --bs-light-rgb: 238,242,247;
+  --bs-dark:    #323a46;          --bs-dark-rgb: 50,58,70;
+  --bs-purple:  #7f56da;          --bs-purple-rgb: 127,86,218;
+  --bs-pink:    #ff86c8;          --bs-pink-rgb: 255,134,200;
+  --bs-blue:    #1c84ee;          --bs-blue-rgb: 28,132,238;
+
+  --bs-body-bg: #f9f7f4;
+  --bs-body-color: #5d7186;
+  --bs-body-color-rgb: 93,113,134;
+  --bs-emphasis-color: #313b5e;
+  --bs-heading-color: #313b5e;
+  --bs-border-color: #e9ebef;
+
+  --cv-card-bg: #ffffff;
+  --cv-card-shadow: 0px 3px 4px 0px rgba(0, 0, 0, 0.03);
+
+  --bs-border-radius:    .75rem;
+  --bs-border-radius-sm: .5rem;
+  --bs-border-radius-lg: 1rem;
+
+  --cv-topbar-h: 72px;
+  --cv-sidebar-w: 260px;
+  --cv-sidebar-w-collapsed: 76px;
+
+  --cv-sidebar-bg: #f8f5f1;
+  --cv-sidebar-text: #797b97;
+  --cv-sidebar-text-hover: #313b5e;
+  --cv-topbar-bg: #f9f7f7;
+  --cv-topbar-border: #ebe7e2;
+
+  --cv-font-display: "Play", system-ui, sans-serif;
+  --cv-font-body:    "Hanken Grotesk", system-ui, sans-serif;
+  --cv-font-mono:    "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --bs-font-sans-serif: var(--cv-font-body);
+  --bs-body-font-family: var(--cv-font-body);
+  --bs-body-font-size: 0.875rem;
+}
+
+[data-bs-theme="dark"] {
+  --bs-body-bg: #1e242c;
+  --bs-body-color: #aab8c5;
+  --bs-emphasis-color: #ffffff;
+  --bs-heading-color: #ffffff;
+  --bs-border-color: #2f3944;
+  --cv-card-bg: #262d34;
+  --cv-sidebar-bg: #262d34;
+  --cv-sidebar-text: #9097a7;
+  --cv-sidebar-text-hover: #ffffff;
+  --cv-topbar-bg: #22282e;
+  --cv-topbar-border: #2f3944;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  font-family: var(--cv-font-body);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--bs-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ==================== LAYOUT ==================== */
+.app-wrapper { display: flex; min-height: 100vh; }
+
+.main-nav {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--cv-sidebar-w); z-index: 40;
+  background: var(--cv-sidebar-bg);
+  border-right: 1px solid var(--bs-border-color);
+  display: flex; flex-direction: column;
+  transition: width .22s ease;
+  overflow-x: hidden;
+}
+body.nav-collapsed .main-nav { width: var(--cv-sidebar-w-collapsed); }
+body.nav-collapsed .main-nav .nav-text,
+body.nav-collapsed .main-nav .nav-group-label,
+body.nav-collapsed .main-nav .nav-brand-text,
+body.nav-collapsed .main-nav .nav-user-meta { display: none; }
+body.nav-collapsed .main-nav .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
+
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  padding: 18px 22px 16px;
+  font-family: var(--cv-font-display);
+  font-weight: 700; font-size: 18px;
+  color: var(--bs-emphasis-color);
+  border-bottom: 1px solid var(--bs-border-color);
+}
+.nav-brand .nav-brand-mark {
+  width: 32px; height: 32px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--bs-primary); color: #fff;
+  border-radius: 8px; font-size: 16px; font-weight: 700;
+  flex-shrink: 0;
+}
+.nav-brand .nav-brand-text em { color: var(--bs-primary); font-style: normal; }
+
+.nav-group-label {
+  font-size: 10.5px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: rgba(var(--bs-body-color-rgb), 0.55);
+  padding: 18px 22px 6px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 18px;
+  margin: 1px 12px;
+  border-radius: 8px;
+  font-size: 13.5px; font-weight: 500;
+  color: var(--cv-sidebar-text);
+  cursor: pointer; user-select: none;
+  background: transparent; border: none; text-align: left; width: calc(100% - 24px);
+  transition: background .15s, color .15s;
+}
+.nav-item iconify-icon, .nav-item .bx { font-size: 18px; flex-shrink: 0; width: 18px; }
+.nav-item:hover { color: var(--cv-sidebar-text-hover); background: rgba(var(--bs-primary-rgb), 0.06); }
+.nav-item.active { color: var(--bs-primary); font-weight: 600; background: rgba(var(--bs-primary-rgb), 0.10); }
+.nav-pill {
+  margin-left: auto;
+  font-size: 10.5px; font-weight: 700;
+  padding: 2px 7px; border-radius: 999px;
+  background: rgba(var(--bs-danger-rgb),0.14); color: var(--bs-danger);
+}
+.nav-spacer { flex: 1; }
+.nav-user {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--bs-border-color);
+  margin-top: auto;
+}
+.nav-user-meta .name { font-weight: 600; color: var(--bs-emphasis-color); font-size: 13px; line-height: 1.2; }
+.nav-user-meta .role { font-size: 11.5px; color: rgba(var(--bs-body-color-rgb),0.7); }
+
+.workspace {
+  margin-left: var(--cv-sidebar-w);
+  width: calc(100% - var(--cv-sidebar-w));
+  transition: margin-left .22s ease, width .22s ease;
+}
+body.nav-collapsed .workspace { margin-left: var(--cv-sidebar-w-collapsed); width: calc(100% - var(--cv-sidebar-w-collapsed)); }
+
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  height: var(--cv-topbar-h);
+  background: var(--cv-topbar-bg);
+  border-bottom: 1px solid var(--cv-topbar-border);
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 24px;
+}
+.topbar-burger {
+  background: transparent; border: none; padding: 6px;
+  color: var(--bs-body-color); cursor: pointer; font-size: 22px;
+  border-radius: 6px;
+}
+.topbar-burger:hover { background: rgba(var(--bs-primary-rgb), 0.08); color: var(--bs-primary); }
+.topbar-search { position: relative; flex: 0 1 360px; }
+.topbar-search .bx { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: rgba(var(--bs-body-color-rgb),0.55); font-size: 16px; }
+.topbar-search input {
+  width: 100%; padding: 8px 12px 8px 36px;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 8px;
+  background: var(--cv-card-bg);
+  font-size: 13px; color: var(--bs-body-color);
+}
+.topbar-search input:focus { outline: none; border-color: rgba(var(--bs-primary-rgb), 0.5); }
+.topbar-spacer { flex: 1; }
+.topbar-icon-btn {
+  width: 38px; height: 38px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: none; border-radius: 50%;
+  color: var(--bs-body-color); font-size: 20px; cursor: pointer;
+  position: relative;
+}
+.topbar-icon-btn:hover { background: rgba(var(--bs-primary-rgb), 0.08); color: var(--bs-primary); }
+.topbar-icon-btn .notif-dot {
+  position: absolute; top: 7px; right: 8px;
+  width: 8px; height: 8px; background: var(--bs-danger);
+  border-radius: 50%; border: 2px solid var(--cv-topbar-bg);
+}
+.topbar-user {
+  display: flex; align-items: center; gap: 10px; padding: 4px 6px 4px 10px;
+  border-radius: 30px; cursor: pointer;
+}
+.topbar-user:hover { background: rgba(var(--bs-primary-rgb), 0.06); }
+.topbar-user .name { font-size: 13px; font-weight: 600; color: var(--bs-emphasis-color); line-height: 1.1; }
+.topbar-user .sub { font-size: 11px; color: rgba(var(--bs-body-color-rgb),0.7); }
+
+.main-content { padding: 24px 32px 80px; max-width: 1560px; }
+
+.page-header {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  margin-bottom: 24px;
+}
+.page-header .crumbs {
+  font-size: 12.5px; color: rgba(var(--bs-body-color-rgb),0.8);
+  display: flex; align-items: center; gap: 6px;
+}
+.page-header .crumbs .bx { font-size: 12px; opacity: .6; }
+.page-header .crumbs b { color: var(--bs-emphasis-color); font-weight: 600; }
+.page-header h4 {
+  font-family: var(--cv-font-display);
+  font-size: 22px; margin: 6px 0 0;
+  color: var(--bs-emphasis-color); font-weight: 700;
+}
+.page-header .greet-sub { font-size: 13px; color: rgba(var(--bs-body-color-rgb),0.8); margin-top: 4px; }
+
+.period-tabs {
+  display: inline-flex; align-items: center;
+  background: var(--cv-card-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 8px; padding: 3px;
+}
+.period-tabs button {
+  background: transparent; border: none;
+  font-size: 12px; font-weight: 500;
+  padding: 5px 11px; border-radius: 5px;
+  color: rgba(var(--bs-body-color-rgb),0.8);
+  cursor: pointer;
+}
+.period-tabs button.active { background: rgba(var(--bs-primary-rgb),0.12); color: var(--bs-primary); font-weight: 600; }
+
+/* ==================== CARD ==================== */
+.card {
+  background: var(--cv-card-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  box-shadow: var(--cv-card-shadow);
+  margin-bottom: 1.5rem;
+}
+/* When a card lives inside a Bootstrap row, let the row's gutter handle spacing
+   so it isn't doubled / cancelled by the row's negative margin-top. */
+.row > [class*="col-"] > .card { margin-bottom: 0; }
+.row > [class*="col-"] { display: flex; }
+.row > [class*="col-"] > .card { flex: 1 1 auto; width: 100%; }
+.card-header {
+  background: transparent;
+  border-bottom: 1px solid var(--bs-border-color);
+  padding: 14px 20px;
+  display: flex; align-items: center; gap: 8px;
+}
+.card-title {
+  font-family: var(--cv-font-display);
+  font-size: 15px; font-weight: 600;
+  color: var(--bs-emphasis-color);
+  line-height: 1.3; margin: 0;
+}
+.card-body { padding: 20px; }
+.card-footer { background: transparent; border-top: 1px solid var(--bs-border-color); padding: 12px 20px; }
+
+/* ==================== AVATAR ==================== */
+.avatar { display: inline-flex; align-items: center; justify-content: center; }
+.avatar-xs { width: 1.5rem; height: 1.5rem; font-size: 10px; }
+.avatar-sm { width: 2.25rem; height: 2.25rem; font-size: 12px; }
+.avatar-md { width: 3rem; height: 3rem; font-size: 14px; }
+.avatar-lg { width: 4rem; height: 4rem; font-size: 18px; }
+.avatar-title {
+  display: flex; width: 100%; height: 100%;
+  align-items: center; justify-content: center;
+  font-family: var(--cv-font-display); font-weight: 700;
+  border-radius: inherit; color: inherit;
+}
+
+/* ==================== BUTTONS / BADGES ==================== */
+.btn { font-weight: 500; font-size: 13.5px; padding: 7px 14px; border-radius: var(--bs-border-radius-sm); border: 1px solid transparent; box-shadow: none !important; }
+.btn-sm { padding: 5px 10px; font-size: 12.5px; }
+.btn-primary { background: var(--bs-primary); color: #fff; border-color: var(--bs-primary); }
+.btn-primary:hover { background: #ed5a1f; border-color: #ed5a1f; color: #fff; }
+.btn-soft-primary   { background: rgba(var(--bs-primary-rgb),  0.12); color: var(--bs-primary); }
+.btn-soft-primary:hover { background: var(--bs-primary); color: #fff; }
+.btn-soft-success   { background: rgba(var(--bs-success-rgb),  0.12); color: #1a8f47; }
+.btn-soft-success:hover { background: var(--bs-success); color: #fff; }
+.btn-soft-warning   { background: rgba(var(--bs-warning-rgb),  0.16); color: #b07700; }
+.btn-soft-warning:hover { background: var(--bs-warning); color: #fff; }
+.btn-soft-danger    { background: rgba(var(--bs-danger-rgb),   0.12); color: var(--bs-danger); }
+.btn-soft-danger:hover { background: var(--bs-danger); color: #fff; }
+.btn-soft-secondary { background: rgba(var(--bs-secondary-rgb),0.12); color: var(--bs-secondary); }
+.btn-soft-secondary:hover { background: var(--bs-secondary); color: #fff; }
+.btn-soft-info      { background: rgba(var(--bs-info-rgb),     0.14); color: #2ea59b; }
+.btn-soft-purple    { background: rgba(var(--bs-purple-rgb),   0.14); color: var(--bs-purple); }
+
+.badge { font-weight: 500; font-size: 11px; padding: 4px 9px; border-radius: 6px; }
+.badge-soft-primary   { background: rgba(var(--bs-primary-rgb),  0.16); color: var(--bs-primary); }
+.badge-soft-success   { background: rgba(var(--bs-success-rgb),  0.16); color: #1a8f47; }
+.badge-soft-warning   { background: rgba(var(--bs-warning-rgb),  0.20); color: #b07700; }
+.badge-soft-danger    { background: rgba(var(--bs-danger-rgb),   0.16); color: var(--bs-danger); }
+.badge-soft-info      { background: rgba(var(--bs-info-rgb),     0.18); color: #2ea59b; }
+.badge-soft-secondary { background: rgba(var(--bs-secondary-rgb),0.16); color: var(--bs-secondary); }
+.badge-soft-purple    { background: rgba(var(--bs-purple-rgb),   0.16); color: var(--bs-purple); }
+.badge-soft-blue      { background: rgba(var(--bs-blue-rgb),     0.16); color: var(--bs-blue); }
+.badge-soft-dark      { background: rgba(var(--bs-dark-rgb),     0.10); color: var(--bs-emphasis-color); }
+
+.bg-primary-subtle   { background-color: rgba(var(--bs-primary-rgb),  0.10) !important; }
+.bg-success-subtle   { background-color: rgba(var(--bs-success-rgb),  0.10) !important; }
+.bg-warning-subtle   { background-color: rgba(var(--bs-warning-rgb),  0.14) !important; }
+.bg-danger-subtle    { background-color: rgba(var(--bs-danger-rgb),   0.10) !important; }
+.bg-info-subtle      { background-color: rgba(var(--bs-info-rgb),     0.12) !important; }
+.bg-purple-subtle    { background-color: rgba(var(--bs-purple-rgb),   0.10) !important; }
+.bg-secondary-subtle { background-color: rgba(var(--bs-secondary-rgb),0.08) !important; }
+.bg-blue-subtle      { background-color: rgba(var(--bs-blue-rgb),     0.10) !important; }
+
+.text-primary { color: var(--bs-primary) !important; }
+.text-success { color: #1a8f47 !important; }
+.text-warning { color: #b07700 !important; }
+.text-danger  { color: var(--bs-danger) !important; }
+.text-info    { color: #2ea59b !important; }
+.text-purple  { color: var(--bs-purple) !important; }
+.text-blue    { color: var(--bs-blue) !important; }
+.text-muted   { color: rgba(var(--bs-body-color-rgb), 0.75) !important; }
+.text-emphasis { color: var(--bs-emphasis-color) !important; }
+
+.fw-medium { font-weight: 500 !important; }
+.fw-semibold { font-weight: 600 !important; }
+.font-display { font-family: var(--cv-font-display) !important; }
+.font-mono { font-family: var(--cv-font-mono) !important; }
+.fs-11 { font-size: 11px !important; }
+.fs-12 { font-size: 12px !important; }
+.fs-13 { font-size: 13px !important; }
+.fs-14 { font-size: 14px !important; }
+.fs-15 { font-size: 15px !important; }
+.fs-18 { font-size: 18px !important; }
+.fs-22 { font-size: 22px !important; }
+.fs-28 { font-size: 28px !important; }
+.fs-32 { font-size: 32px !important; }
+
+/* ==================== KPI STAT CARDS ==================== */
+.kpi-card { position: relative; overflow: hidden; }
+.kpi-card .card-body { padding: 18px 20px 16px; }
+.kpi-card .icon-wrap {
+  width: 46px; height: 46px;
+  border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 24px;
+}
+.kpi-card .kpi-label {
+  font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: rgba(var(--bs-body-color-rgb),0.7);
+  margin-bottom: 4px;
+}
+.kpi-card .kpi-value {
+  font-family: var(--cv-font-display);
+  font-size: 28px; font-weight: 700; line-height: 1.1;
+  color: var(--bs-emphasis-color);
+}
+.kpi-card .kpi-value .kpi-unit { font-size: 14px; font-weight: 500; color: rgba(var(--bs-body-color-rgb),0.7); margin-left: 3px; }
+.kpi-card .kpi-delta { font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 3px; }
+.kpi-card .card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 20px;
+  background: rgba(var(--bs-light-rgb), 0.4);
+  font-size: 12px;
+}
+.kpi-card .card-footer a { color: var(--bs-body-color); font-weight: 600; }
+.kpi-card .card-footer a:hover { color: var(--bs-primary); }
+.kpi-spark { position: absolute; right: 14px; top: 18px; opacity: .8; }
+
+/* ==================== ACTION QUEUE ==================== */
+.action-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 10px;
+  background: var(--cv-card-bg);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: border-color .15s, transform .15s;
+}
+.action-row:hover { border-color: rgba(var(--bs-primary-rgb),0.4); transform: translateX(2px); }
+.action-row.urgent { border-left: 3px solid var(--bs-danger); }
+.action-row.warn   { border-left: 3px solid var(--bs-warning); }
+.action-row.go     { border-left: 3px solid var(--bs-primary); }
+.action-row.info   { border-left: 3px solid var(--bs-info); }
+.action-row .ico {
+  width: 38px; height: 38px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 9px; font-size: 19px;
+}
+.action-row .ico.urgent { background: rgba(var(--bs-danger-rgb),0.12); color: var(--bs-danger); }
+.action-row .ico.warn   { background: rgba(var(--bs-warning-rgb),0.18); color: #b07700; }
+.action-row .ico.go     { background: rgba(var(--bs-primary-rgb),0.12); color: var(--bs-primary); }
+.action-row .ico.info   { background: rgba(var(--bs-info-rgb),0.16); color: #2ea59b; }
+.action-row .body { flex: 1; min-width: 0; }
+.action-row .body .title { font-size: 13.5px; font-weight: 600; color: var(--bs-emphasis-color); line-height: 1.3; }
+.action-row .body .sub { font-size: 12px; color: rgba(var(--bs-body-color-rgb),0.8); margin-top: 2px; }
+.action-row .count {
+  font-family: var(--cv-font-display);
+  font-size: 22px; font-weight: 700;
+  line-height: 1; color: var(--bs-emphasis-color);
+  min-width: 32px; text-align: right;
+}
+.action-row .cta { color: rgba(var(--bs-body-color-rgb),0.5); font-size: 22px; }
+
+/* ==================== TODAY / AGENDA ==================== */
+.agenda { padding: 4px 0 2px; }
+.agenda-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 11px 0;
+  cursor: pointer;
+}
+.agenda-item + .agenda-item { border-top: 1px dashed var(--bs-border-color); }
+.agenda-item:hover .ttl { color: var(--bs-primary); }
+.agenda-item .time {
+  font-family: var(--cv-font-mono); font-size: 11.5px; font-weight: 700;
+  color: var(--bs-emphasis-color); width: 54px; flex-shrink: 0; padding-top: 2px;
+  letter-spacing: -0.01em;
+}
+.agenda-item .pip {
+  width: 10px; height: 10px; border-radius: 50%;
+  margin-top: 5px; flex-shrink: 0;
+  border: 2px solid var(--cv-card-bg);
+  box-shadow: 0 0 0 1px var(--bs-border-color);
+}
+.agenda-item .body { flex: 1; min-width: 0; }
+.agenda-item .ttl { font-size: 13px; font-weight: 600; color: var(--bs-emphasis-color); line-height: 1.3; }
+.agenda-item .sub { font-size: 11.5px; color: rgba(var(--bs-body-color-rgb),0.75); margin-top: 2px; line-height: 1.35; }
+.agenda-item .tag {
+  font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .04em;
+  margin-right: 4px;
+}
+.agenda-item.now { background: rgba(var(--bs-primary-rgb), 0.05); border-radius: 8px; padding: 11px 12px; margin: 0 -12px; }
+.agenda-item.now .time { color: var(--bs-primary); }
+
+/* ==================== WEEK PULSE GRID ==================== */
+.pulse-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--bs-border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--bs-border-color);
+}
+.pulse-cell { background: var(--cv-card-bg); padding: 14px 14px 12px; }
+.pulse-cell .lbl {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .05em;
+  color: rgba(var(--bs-body-color-rgb),0.7);
+}
+.pulse-cell .val {
+  font-family: var(--cv-font-display);
+  font-size: 22px; font-weight: 700;
+  color: var(--bs-emphasis-color); line-height: 1.1;
+  margin-top: 4px;
+}
+.pulse-cell .val .unit { font-size: 12px; font-weight: 500; color: rgba(var(--bs-body-color-rgb),0.7); margin-left: 3px; }
+.pulse-cell .delta { font-size: 11px; font-weight: 600; margin-top: 3px; display: inline-flex; align-items: center; gap: 3px; }
+.pulse-cell .delta .bx { font-size: 10px; }
+
+/* ==================== FUNNEL ==================== */
+.funnel { padding: 4px 0; }
+.funnel-row {
+  display: grid; grid-template-columns: 130px 1fr 90px 60px;
+  align-items: center; gap: 14px;
+  padding: 9px 0;
+  font-size: 13px;
+}
+.funnel-row + .funnel-row { border-top: 1px dashed var(--bs-border-color); }
+.funnel-row .stage { display: flex; align-items: center; gap: 8px; color: var(--bs-emphasis-color); font-weight: 600; }
+.funnel-row .stage .dot { width: 8px; height: 8px; border-radius: 50%; }
+.funnel-bar {
+  height: 22px; background: rgba(var(--bs-light-rgb), 0.6);
+  border-radius: 4px; position: relative; overflow: hidden;
+}
+.funnel-bar .fill { height: 100%; border-radius: 4px; transition: width .4s; }
+.funnel-row .num { font-family: var(--cv-font-display); font-weight: 700; color: var(--bs-emphasis-color); text-align: right; }
+.funnel-row .conv { font-size: 11.5px; color: rgba(var(--bs-body-color-rgb),0.7); text-align: right; }
+
+/* ==================== RADIAL GAUGE ==================== */
+.gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.gauge { position: relative; width: 180px; height: 180px; }
+.gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.gauge .center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+}
+.gauge .center .num {
+  font-family: var(--cv-font-display);
+  font-size: 36px; font-weight: 700; line-height: 1;
+  color: var(--bs-emphasis-color);
+}
+.gauge .center .lbl { font-size: 11px; color: rgba(var(--bs-body-color-rgb),0.75); margin-top: 4px; }
+
+/* ==================== DONUT LEGEND ==================== */
+.donut-wrap { display: flex; align-items: center; gap: 18px; }
+.donut { position: relative; width: 140px; height: 140px; flex-shrink: 0; }
+.donut svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.donut .center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.donut .center .num { font-family: var(--cv-font-display); font-size: 22px; font-weight: 700; color: var(--bs-emphasis-color); line-height: 1; }
+.donut .center .lbl { font-size: 10.5px; color: rgba(var(--bs-body-color-rgb),0.7); margin-top: 3px; text-transform: uppercase; letter-spacing: .04em; }
+.legend { flex: 1; min-width: 0; }
+.legend-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 0;
+  font-size: 12.5px;
+}
+.legend-row + .legend-row { border-top: 1px dashed var(--bs-border-color); }
+.legend-row .sw { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.legend-row .name { color: var(--bs-emphasis-color); font-weight: 500; flex: 1; }
+.legend-row .pct { font-family: var(--cv-font-display); font-weight: 700; color: var(--bs-emphasis-color); }
+
+/* ==================== DEPT HEALTH ==================== */
+.dept-row {
+  display: grid; grid-template-columns: 1fr 50px 60px 50px 70px;
+  gap: 10px; align-items: center;
+  padding: 10px 0;
+  font-size: 12.5px;
+}
+.dept-row + .dept-row { border-top: 1px dashed var(--bs-border-color); }
+.dept-row .nm { color: var(--bs-emphasis-color); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.dept-row .nm .pip { width: 8px; height: 8px; border-radius: 50%; }
+.dept-row .v { text-align: right; font-family: var(--cv-font-mono); font-size: 11.5px; color: var(--bs-emphasis-color); }
+.dept-row .st { text-align: right; }
+
+/* ==================== TABLE ==================== */
+.table-card { padding: 0; }
+.table-card .card-header { padding: 16px 20px; }
+.req-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.req-table thead th {
+  background: rgba(var(--bs-light-rgb), 0.5);
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.04em; color: rgba(var(--bs-body-color-rgb),0.75);
+  padding: 10px 14px; text-align: left;
+  border-bottom: 1px solid var(--bs-border-color);
+  white-space: nowrap;
+}
+.req-table tbody td {
+  padding: 14px; vertical-align: middle;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+.req-table tbody tr:last-child td { border-bottom: none; }
+.req-table tbody tr:hover { background: rgba(var(--bs-light-rgb), 0.35); }
+.req-id { font-family: var(--cv-font-mono); font-weight: 600; color: var(--bs-primary); font-size: 12.5px; }
+.req-role { font-weight: 600; color: var(--bs-emphasis-color); font-size: 13.5px; }
+.req-role-sub { font-size: 11.5px; color: rgba(var(--bs-body-color-rgb),0.75); margin-top: 1px; }
+.owner-stack { display: flex; align-items: center; gap: 8px; }
+.owner-stack .avatar { flex-shrink: 0; }
+.owner-stack .name { font-size: 12.5px; color: var(--bs-emphasis-color); font-weight: 600; line-height: 1.15; }
+.owner-stack .role { font-size: 11px; color: rgba(var(--bs-body-color-rgb),0.7); }
+
+.days-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 8px; border-radius: 6px;
+  font-size: 11.5px; font-weight: 600;
+  font-family: var(--cv-font-mono);
+}
+.days-pill.ok      { background: rgba(var(--bs-success-rgb), 0.14); color: #1a8f47; }
+.days-pill.warn    { background: rgba(var(--bs-warning-rgb), 0.20); color: #b07700; }
+.days-pill.over    { background: rgba(var(--bs-danger-rgb),  0.14); color: var(--bs-danger); }
+.days-pill .sla { opacity: .65; font-weight: 500; }
+
+.mini-pipe {
+  display: inline-flex; align-items: stretch; height: 18px;
+  border-radius: 4px; overflow: hidden;
+  width: 140px;
+  background: rgba(var(--bs-light-rgb), 0.6);
+  border: 1px solid var(--bs-border-color);
+}
+.mini-pipe .seg { display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #fff; }
+.mini-pipe-key {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 11px; color: rgba(var(--bs-body-color-rgb),0.8);
+  margin-top: 4px;
+}
+.mini-pipe-key .k { display: inline-flex; align-items: center; gap: 4px; }
+.mini-pipe-key .k .sw { width: 8px; height: 8px; border-radius: 2px; }
+
+.top-cand { display: flex; align-items: center; gap: 8px; }
+.top-cand .avatar-title { background: linear-gradient(135deg, #ff6c2f 0%, #ff86c8 100%); color: #fff; border-radius: 50%; }
+.top-cand .nm { font-size: 12.5px; color: var(--bs-emphasis-color); font-weight: 600; line-height: 1.15; }
+.top-cand .sc { font-size: 10.5px; color: rgba(var(--bs-body-color-rgb),0.7); font-family: var(--cv-font-mono); }
+
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+
+.row-actions { display: inline-flex; gap: 4px; }
+.row-actions button {
+  width: 28px; height: 28px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: 1px solid var(--bs-border-color); border-radius: 6px;
+  color: rgba(var(--bs-body-color-rgb),0.75); cursor: pointer; font-size: 14px;
+}
+.row-actions button:hover { color: var(--bs-primary); border-color: rgba(var(--bs-primary-rgb),0.4); background: rgba(var(--bs-primary-rgb),0.06); }
+
+/* ==================== HOT REQ HIGHLIGHT BANNER ==================== */
+.alert-card {
+  background: linear-gradient(95deg, rgba(var(--bs-danger-rgb), 0.08) 0%, rgba(var(--bs-warning-rgb), 0.08) 100%);
+  border: 1px solid rgba(var(--bs-danger-rgb), 0.25);
+  border-left: 3px solid var(--bs-danger);
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 18px;
+}
+.alert-card .ico { font-size: 24px; color: var(--bs-danger); }
+.alert-card .msg { flex: 1; }
+.alert-card .msg .ttl { font-weight: 700; color: var(--bs-emphasis-color); font-size: 13.5px; }
+.alert-card .msg .sub { font-size: 12.5px; color: rgba(var(--bs-body-color-rgb),0.85); margin-top: 2px; }
+
+/* Misc */
+.spark-line { display: inline-block; vertical-align: middle; }
+.cell-tag { font-size: 10.5px; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+
+/* ==================== NEEDS-SETUP RAIL ==================== */
+.needs-setup-card .card-header { border-bottom: 1px solid var(--bs-border-color); }
+.setup-rail { padding: 12px 16px 14px; }
+.setup-rail-row {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1.4fr) minmax(0, 1.4fr) 110px 160px;
+  align-items: center; gap: 16px;
+  padding: 12px 14px;
+  margin-bottom: 7px;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 10px;
+  background: var(--cv-card-bg);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .15s, transform .15s;
+}
+.setup-rail-row:hover { border-color: rgba(var(--bs-warning-rgb), 0.45); text-decoration: none; transform: translateX(2px); }
+.setup-rail-row .rail-id {
+  font-family: var(--cv-font-mono);
+  font-size: 12px; font-weight: 700;
+  color: var(--bs-primary);
+}
+.setup-rail-row .rail-role .title { font-size: 13.5px; font-weight: 600; color: var(--bs-emphasis-color); line-height: 1.2; }
+.setup-rail-row .rail-role .sub { font-size: 11.5px; color: rgba(var(--bs-body-color-rgb),0.75); margin-top: 2px; }
+.setup-rail-row .rail-progress .bar { height: 5px; background: rgba(var(--bs-light-rgb), 0.8); border-radius: 3px; overflow: hidden; }
+.setup-rail-row .rail-progress .bar .fill { height: 100%; border-radius: 3px; }
+.setup-rail-row .rail-state { text-align: center; }
+.setup-rail-row > .btn { justify-self: end; }
+
+@media (max-width: 1199px) {
+  .setup-rail-row { grid-template-columns: 80px 1fr 1fr 120px; }
+  .setup-rail-row > .btn { grid-column: 1 / -1; justify-self: end; }
+}
+
+@media (max-width: 992px) {
+  .main-content { padding: 18px 18px 60px; }
+  .funnel-row { grid-template-columns: 100px 1fr 70px 50px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- ============================================================== -->
+  <!-- SIDEBAR                                                         -->
+  <!-- ============================================================== -->
+  <aside class="main-nav">
+    <div class="nav-brand">
+      <span class="nav-brand-mark">T</span>
+      <span class="nav-brand-text">Talent<em>IQ</em></span>
+    </div>
+
+    <div class="nav-group-label">Workspace</div>
+    <a href="dashboard.html" class="nav-item active" style="text-decoration:none;"><iconify-icon icon="solar:widget-5-bold-duotone"></iconify-icon><span class="nav-text">Dashboard</span></a>
+    <a href="requisition.html" class="nav-item" style="text-decoration:none;"><iconify-icon icon="solar:document-text-bold-duotone"></iconify-icon><span class="nav-text">Requisitions</span><span class="nav-pill" style="background:rgba(var(--bs-primary-rgb),0.14);color:var(--bs-primary);">23</span></a>
+    <button class="nav-item"><iconify-icon icon="solar:users-group-rounded-bold-duotone"></iconify-icon><span class="nav-text">Candidates</span></button>
+    <button class="nav-item"><iconify-icon icon="solar:calendar-bold-duotone"></iconify-icon><span class="nav-text">Interviews</span></button>
+    <button class="nav-item"><iconify-icon icon="solar:inbox-line-bold-duotone"></iconify-icon><span class="nav-text">Inbox</span><span class="nav-pill">19</span></button>
+    <a href="stats.html" class="nav-item" style="text-decoration:none;"><iconify-icon icon="solar:chart-2-bold-duotone"></iconify-icon><span class="nav-text">Analytics</span></a>
+
+    <div class="nav-group-label">Sourcing</div>
+    <button class="nav-item"><iconify-icon icon="solar:magnifer-bold-duotone"></iconify-icon><span class="nav-text">Talent search</span></button>
+    <button class="nav-item"><iconify-icon icon="solar:hearts-bold-duotone"></iconify-icon><span class="nav-text">Saved lists</span></button>
+    <button class="nav-item"><iconify-icon icon="solar:letter-bold-duotone"></iconify-icon><span class="nav-text">Outreach</span></button>
+
+    <div class="nav-group-label">Admin</div>
+    <button class="nav-item"><iconify-icon icon="solar:settings-bold-duotone"></iconify-icon><span class="nav-text">Settings</span></button>
+    <button class="nav-item"><iconify-icon icon="solar:question-circle-bold-duotone"></iconify-icon><span class="nav-text">Help</span></button>
+
+    <div class="nav-spacer"></div>
+    <div class="nav-user">
+      <div class="avatar avatar-sm"><div class="avatar-title rounded-circle bg-primary-subtle text-primary">NK</div></div>
+      <div class="nav-user-meta">
+        <div class="name">N. Karim</div>
+        <div class="role">Senior Recruiter</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================================== -->
+  <!-- WORKSPACE                                                       -->
+  <!-- ============================================================== -->
+  <div class="workspace">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="topbar-burger" id="burgerBtn" aria-label="Toggle sidebar"><i class="bx bx-menu-alt-left"></i></button>
+      <div class="topbar-search">
+        <i class="bx bx-search"></i>
+        <input type="search" placeholder="Search requisitions, candidates, scorecards…">
+      </div>
+      <div class="topbar-spacer"></div>
+      <button class="topbar-icon-btn" title="New requisition"><iconify-icon icon="solar:add-square-bold-duotone"></iconify-icon></button>
+      <button class="topbar-icon-btn" id="themeBtn" title="Toggle theme"><iconify-icon icon="solar:moon-bold-duotone" id="themeIcon"></iconify-icon></button>
+      <button class="topbar-icon-btn" title="Notifications"><iconify-icon icon="solar:bell-bing-bold-duotone"></iconify-icon><span class="notif-dot"></span></button>
+      <div class="topbar-user">
+        <div class="avatar avatar-sm"><div class="avatar-title rounded-circle bg-primary-subtle text-primary" style="font-size:12px;">NK</div></div>
+        <div class="d-none d-md-block">
+          <div class="name">N. Karim</div>
+          <div class="sub">Senior Recruiter · Platform TA</div>
+        </div>
+        <i class="bx bx-chevron-down d-none d-md-inline" style="font-size:16px; color:rgba(var(--bs-body-color-rgb),0.6);"></i>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- Page header / greeting -->
+      <div class="page-header">
+        <div>
+          <nav class="crumbs">
+            <i class="bx bx-home-alt-2"></i>
+            Workspace
+            <i class="bx bx-chevron-right"></i>
+            <b>Dashboard</b>
+          </nav>
+          <h4>Good morning, Nadia <span style="font-size:18px;">👋</span></h4>
+          <div class="greet-sub">
+            <b style="color:var(--bs-emphasis-color);">11 things</b> need your attention today &nbsp;·&nbsp;
+            <b class="text-danger">3 are blocking</b> &nbsp;·&nbsp;
+            <b style="color:#b07700;">3 reqs need setup</b> &nbsp;·&nbsp;
+            <span class="text-muted">Tue, May 20</span>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <div class="period-tabs">
+            <button>Today</button>
+            <button class="active">7d</button>
+            <button>30d</button>
+            <button>QTD</button>
+            <button>YTD</button>
+          </div>
+          <button class="btn btn-soft-secondary"><i class="bx bx-filter-alt"></i> Filters</button>
+          <button class="btn btn-soft-secondary"><i class="bx bx-export"></i> Export</button>
+          <button class="btn btn-primary"><i class="bx bx-plus"></i> New requisition</button>
+        </div>
+      </div>
+
+      <!-- Alert: SLA breach -->
+      <div class="alert-card">
+        <iconify-icon icon="solar:siren-bold-duotone" class="ico"></iconify-icon>
+        <div class="msg">
+          <div class="ttl">REQ-2103 · Staff ML Engineer is past SLA (52 days open, target 45)</div>
+          <div class="sub">Hiring manager <b>S. Hassan</b> last responded 6 days ago. 2 candidates stuck at "panel scheduled". Reassign loop or escalate?</div>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-soft-secondary">Snooze 24h</button>
+          <button class="btn btn-sm btn-soft-danger"><i class="bx bx-message-alt-detail"></i> Ping HM</button>
+          <button class="btn btn-sm btn-primary">Open req</button>
+        </div>
+      </div>
+
+      <!-- ============================ -->
+      <!-- ACTION QUEUE + TODAY/PULSE    -->
+      <!-- ============================ -->
+      <div class="row g-4 mb-4">
+        <div class="col-xl-8">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><i class="bx bx-target-lock text-primary"></i> Action queue</span>
+              <span class="badge badge-soft-danger ms-2">3 blocking</span>
+              <span class="ms-auto fs-12 text-muted">11 items · sorted by urgency</span>
+            </div>
+            <div class="card-body" style="padding:14px 16px 8px;">
+
+              <div class="action-row urgent">
+                <div class="ico urgent"><iconify-icon icon="solar:bell-bold-duotone"></iconify-icon></div>
+                <div class="body">
+                  <div class="title">Hiring manager feedback overdue &gt; 48h</div>
+                  <div class="sub">A. Khoury (REQ-2148), S. Hassan (REQ-2103), L. Park (REQ-2199)</div>
+                </div>
+                <div class="count">3</div>
+                <i class="bx bx-chevron-right cta"></i>
+              </div>
+
+              <div class="action-row urgent">
+                <div class="ico urgent"><iconify-icon icon="solar:document-add-bold-duotone"></iconify-icon></div>
+                <div class="body">
+                  <div class="title">Offers awaiting signature &gt; today</div>
+                  <div class="sub">Maya R. (REQ-2148) · Diego F. (REQ-2156) — risk of decline</div>
+                </div>
+                <div class="count">2</div>
+                <i class="bx bx-chevron-right cta"></i>
+              </div>
+
+              <div class="action-row urgent">
+                <div class="ico urgent"><iconify-icon icon="solar:siren-bold-duotone"></iconify-icon></div>
+                <div class="body">
+                  <div class="title">Requisition past SLA</div>
+                  <div class="sub">REQ-2103 — 52d open, target 45d — escalate to TA director</div>
+                </div>
+                <div class="count">1</div>
+                <i class="bx bx-chevron-right cta"></i>
+              </div>
+
+              <div class="action-row warn">
+                <div class="ico warn"><iconify-icon icon="solar:user-check-bold-duotone"></iconify-icon></div>
+                <div class="body">
+                  <div class="title">Candidates awaiting recruiter screen</div>
+                  <div class="sub">In queue 24–72h · oldest is K. Owusu (REQ-2156, 68h)</div>
+                </div>
+                <div class="count">8</div>
+                <i class="bx bx-chevron-right cta"></i>
+              </div>
+
+              <div class="action-row warn">
+                <div class="ico warn"><iconify-icon icon="solar:clipboard-list-bold-duotone"></iconify-icon></div>
+                <div class="body">
+                  <div class="title">Scorecards unsubmitted from yesterday's loops</div>
+                  <div class="sub">REQ-2148 (3) · REQ-2199 (2) — auto-nudge sent at 09:00</div>
+                </div>
+                <div class="count">5</div>
+                <i class="bx bx-chevron-right cta"></i>
+              </div>
+
+              <div class="action-row go">
+                <div class="ico go"><iconify-icon icon="solar:calendar-mark-bold-duotone"></iconify-icon></div>
+                <div class="body">
+                  <div class="title">Interviews to schedule</div>
+                  <div class="sub">Panels ready, awaiting calendar holds · avg lag 1.2d</div>
+                </div>
+                <div class="count">6</div>
+                <i class="bx bx-chevron-right cta"></i>
+              </div>
+
+              <div class="action-row info">
+                <div class="ico info"><iconify-icon icon="solar:star-bold-duotone"></iconify-icon></div>
+                <div class="body">
+                  <div class="title">High-fit candidates for review (AI surfaced)</div>
+                  <div class="sub">94+ fit score across your open reqs · 4 are internal mobility</div>
+                </div>
+                <div class="count">12</div>
+                <i class="bx bx-chevron-right cta"></i>
+              </div>
+
+              <div class="action-row info">
+                <div class="ico info"><iconify-icon icon="solar:dialog-2-bold-duotone"></iconify-icon></div>
+                <div class="body">
+                  <div class="title">Outreach replies awaiting follow-up</div>
+                  <div class="sub">2 positive · 3 want more info · 1 declined w/ referral</div>
+                </div>
+                <div class="count">6</div>
+                <i class="bx bx-chevron-right cta"></i>
+              </div>
+
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center">
+              <span class="fs-12 text-muted">Last refreshed 07:14 · auto-syncs every 5 min</span>
+              <a href="#" class="btn btn-sm btn-soft-primary">Open inbox <i class="bx bx-right-arrow-alt"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- TODAY + WEEK PULSE STACK -->
+        <div class="col-xl-4 d-flex flex-column gap-4">
+
+          <!-- TODAY'S SCHEDULE -->
+          <div class="card mb-0">
+            <div class="card-header">
+              <span class="card-title"><i class="bx bx-calendar text-primary"></i> Today</span>
+              <span class="ms-auto fs-12 text-muted">Tue, May 20 · 5 events</span>
+            </div>
+            <div class="card-body" style="padding:8px 20px 12px;">
+              <div class="agenda">
+
+                <div class="agenda-item now">
+                  <div class="time">09:30</div>
+                  <span class="pip" style="background:var(--bs-primary);"></span>
+                  <div class="body">
+                    <div class="ttl">Panel · Maya Rodriguez</div>
+                    <div class="sub">Sr Backend (REQ-2148) · you're recruiter on loop · 4 panelists confirmed</div>
+                  </div>
+                </div>
+
+                <div class="agenda-item">
+                  <div class="time">11:00</div>
+                  <span class="pip" style="background:var(--bs-blue);"></span>
+                  <div class="body">
+                    <div class="ttl">HM screen · Diego Fernández</div>
+                    <div class="sub">AE Enterprise (REQ-2156) · R. Chen · prep doc not opened</div>
+                  </div>
+                </div>
+
+                <div class="agenda-item">
+                  <div class="time">14:00</div>
+                  <span class="pip" style="background:var(--bs-purple);"></span>
+                  <div class="body">
+                    <div class="ttl">Offer review · S. Hassan</div>
+                    <div class="sub">Comp band exception on REQ-2103 (Staff ML) · approval needed</div>
+                  </div>
+                </div>
+
+                <div class="agenda-item">
+                  <div class="time">15:30</div>
+                  <span class="pip" style="background:#2ea59b;"></span>
+                  <div class="body">
+                    <div class="ttl">Onsite loop · Priya Sharma</div>
+                    <div class="sub">PM Growth (REQ-2199) · 5h · 3 scorecards expected by 18:00</div>
+                  </div>
+                </div>
+
+                <div class="agenda-item">
+                  <div class="time">17:00</div>
+                  <span class="pip" style="background:var(--bs-danger);"></span>
+                  <div class="body">
+                    <div class="ttl">⚠ Offer expires · K. Owusu</div>
+                    <div class="sub">SDR (REQ-2211) · 48h since extended · counter-offer signal</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center">
+              <span class="fs-12 text-muted">Tomorrow: 3 events · 2 offer deadlines</span>
+              <a href="#" class="fw-semibold fs-12">Full calendar <i class="bx bx-right-arrow-alt"></i></a>
+            </div>
+          </div>
+
+          <!-- WEEK PULSE -->
+          <div class="card mb-0">
+            <div class="card-header">
+              <span class="card-title"><i class="bx bx-pulse text-primary"></i> Week pulse</span>
+              <span class="ms-auto fs-12 text-muted">May 19 – 25</span>
+            </div>
+            <div class="card-body">
+              <div class="pulse-grid">
+                <div class="pulse-cell">
+                  <div class="lbl">Hires</div>
+                  <div class="val">9<span class="unit">/12</span></div>
+                  <div class="delta text-success"><i class="bx bxs-up-arrow"></i> +3 vs last wk</div>
+                </div>
+                <div class="pulse-cell">
+                  <div class="lbl">Offers out</div>
+                  <div class="val">14</div>
+                  <div class="delta text-danger"><i class="bx bx-time"></i> 2 expiring &lt;48h</div>
+                </div>
+                <div class="pulse-cell">
+                  <div class="lbl">In interview</div>
+                  <div class="val">73</div>
+                  <div class="delta text-muted">26 scorecards due</div>
+                </div>
+                <div class="pulse-cell">
+                  <div class="lbl">SLA risk</div>
+                  <div class="val text-danger">3<span class="unit">reqs</span></div>
+                  <div class="delta text-danger"><i class="bx bxs-up-arrow"></i> +1 since Fri</div>
+                </div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 fs-12">
+                <span class="text-muted"><b class="text-emphasis">14d</b> until Q2 hiring goal</span>
+                <a href="stats.html" class="fw-semibold">Full stats <i class="bx bx-right-arrow-alt"></i></a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- ============================ -->
+      <!-- NEEDS SETUP RAIL              -->
+      <!-- ============================ -->
+      <div class="card needs-setup-card">
+        <div class="card-header">
+          <span class="card-title"><i class="bx bx-cog"></i> Needs setup</span>
+          <span class="badge badge-soft-warning ms-2">3 reqs</span>
+          <span class="ms-2 fs-12 text-muted">handed to TA but not ready to source · clear blockers before they fall behind SLA</span>
+          <a href="#" class="ms-auto btn btn-sm btn-soft-secondary">View all</a>
+        </div>
+        <div class="setup-rail">
+
+          <a href="requisition.html" class="setup-rail-row">
+            <div class="rail-id">REQ-2298</div>
+            <div class="rail-role">
+              <div class="title">Senior PM · Growth</div>
+              <div class="sub">L5 · Hybrid Dubai · submitted by L. Park · 2 days waiting</div>
+            </div>
+            <div class="rail-progress">
+              <div class="bar"><div class="fill" style="width:36%; background:#b07700;"></div></div>
+              <div class="fs-11 mt-1"><span class="text-muted">4 of 11 done</span> · <span class="text-warning fw-semibold">match criteria + interview kit need input</span></div>
+            </div>
+            <div class="rail-state">
+              <span class="badge badge-soft-warning">Needs input</span>
+            </div>
+            <span class="btn btn-sm btn-soft-warning">Continue setup <i class="bx bx-right-arrow-alt"></i></span>
+          </a>
+
+          <a href="requisition.html" class="setup-rail-row">
+            <div class="rail-id">REQ-2301</div>
+            <div class="rail-role">
+              <div class="title">DevOps Engineer</div>
+              <div class="sub">L4 · Remote EMEA · submitted by T. Nguyen · yesterday</div>
+            </div>
+            <div class="rail-progress">
+              <div class="bar"><div class="fill" style="width:0%;"></div></div>
+              <div class="fs-11 mt-1"><span class="text-muted">0 of 11 done</span> · <span class="fw-semibold text-emphasis">pre-fill complete · ready to review</span></div>
+            </div>
+            <div class="rail-state">
+              <span class="badge badge-soft-secondary">Not started</span>
+            </div>
+            <span class="btn btn-sm btn-soft-primary">Start setup <i class="bx bx-right-arrow-alt"></i></span>
+          </a>
+
+          <a href="requisition.html" class="setup-rail-row">
+            <div class="rail-id">REQ-2305</div>
+            <div class="rail-role">
+              <div class="title">Product Designer · Mobile</div>
+              <div class="sub">L4 · Hybrid Dubai · submitted by E. Mendes · 3 hours ago</div>
+            </div>
+            <div class="rail-progress">
+              <div class="bar"><div class="fill" style="width:18%; background:#2ea59b;"></div></div>
+              <div class="fs-11 mt-1"><span class="text-muted">2 of 11 done</span> · <span class="text-info fw-semibold">AI pre-fill running · ~3 min remaining</span></div>
+            </div>
+            <div class="rail-state">
+              <span class="badge badge-soft-info">Pre-filling</span>
+            </div>
+            <span class="btn btn-sm btn-soft-secondary" style="opacity:0.6;">Pending <i class="bx bx-loader-alt bx-spin"></i></span>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- ============================ -->
+      <!-- OPEN REQUISITIONS TABLE       -->
+      <!-- ============================ -->
+      <div class="card table-card">
+        <div class="card-header">
+          <span class="card-title"><i class="bx bx-list-ul text-primary"></i> Open requisitions</span>
+          <span class="badge badge-soft-primary ms-2">23 open</span>
+
+          <div class="ms-auto d-flex gap-1 align-items-center">
+            <div class="period-tabs">
+              <button class="active">All</button>
+              <button>Mine <span class="text-muted">14</span></button>
+              <button>Hot <span class="text-danger">3</span></button>
+              <button>Stalled <span class="text-danger">2</span></button>
+            </div>
+            <button class="btn btn-sm btn-soft-secondary"><i class="bx bx-filter-alt"></i> Filter</button>
+            <button class="btn btn-sm btn-soft-secondary"><i class="bx bx-sort"></i> Sort: SLA risk</button>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="req-table">
+            <thead>
+              <tr>
+                <th>Req</th>
+                <th>Role</th>
+                <th>Dept</th>
+                <th>Hiring Manager</th>
+                <th>Days / SLA</th>
+                <th>Pipeline</th>
+                <th>Top candidate</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+
+              <!-- Row 1: Hot -->
+              <tr>
+                <td><span class="req-id">REQ-2148</span></td>
+                <td>
+                  <div class="req-role">Senior Backend Engineer</div>
+                  <div class="req-role-sub">L5 · Abu Dhabi · Platform</div>
+                </td>
+                <td><span class="badge badge-soft-blue">Engineering</span></td>
+                <td>
+                  <div class="owner-stack">
+                    <div class="avatar avatar-xs"><div class="avatar-title rounded-circle bg-success-subtle text-success">AK</div></div>
+                    <div><div class="name">A. Khoury</div><div class="role">Director, Platform</div></div>
+                  </div>
+                </td>
+                <td><span class="days-pill ok">28d <span class="sla">/ 45</span></span></td>
+                <td>
+                  <div class="mini-pipe">
+                    <div class="seg" style="width:34%; background:#1c84ee;" title="Applied 16">16</div>
+                    <div class="seg" style="width:22%; background:#4ecac2;" title="Screen 10">10</div>
+                    <div class="seg" style="width:22%; background:#ff6c2f;" title="HM 10">10</div>
+                    <div class="seg" style="width:15%; background:#7f56da;" title="Panel 7">7</div>
+                    <div class="seg" style="width:7%;  background:#22c55e;" title="Offer 3">3</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="top-cand">
+                    <div class="avatar avatar-xs"><div class="avatar-title">MR</div></div>
+                    <div><div class="nm">Maya Rodriguez</div><div class="sc">94/100 · offer pending</div></div>
+                  </div>
+                </td>
+                <td><span class="status-dot" style="background:var(--bs-primary);"></span><span class="text-emphasis fw-semibold">Hot</span></td>
+                <td class="text-end">
+                  <div class="row-actions">
+                    <button title="Open"><i class="bx bx-link-external"></i></button>
+                    <button title="More"><i class="bx bx-dots-vertical-rounded"></i></button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 2: Past SLA -->
+              <tr style="background:rgba(var(--bs-danger-rgb),0.03);">
+                <td><span class="req-id">REQ-2103</span></td>
+                <td>
+                  <div class="req-role">Staff ML Engineer</div>
+                  <div class="req-role-sub">L6 · Remote (GMT±3) · ML Platform</div>
+                </td>
+                <td><span class="badge badge-soft-blue">Engineering</span></td>
+                <td>
+                  <div class="owner-stack">
+                    <div class="avatar avatar-xs"><div class="avatar-title rounded-circle bg-warning-subtle text-warning">SH</div></div>
+                    <div><div class="name">S. Hassan</div><div class="role">VP ML</div></div>
+                  </div>
+                </td>
+                <td><span class="days-pill over">52d <span class="sla">/ 45</span></span></td>
+                <td>
+                  <div class="mini-pipe">
+                    <div class="seg" style="width:50%; background:#1c84ee;" title="Applied 41">41</div>
+                    <div class="seg" style="width:24%; background:#4ecac2;" title="Screen 19">19</div>
+                    <div class="seg" style="width:14%; background:#ff6c2f;" title="HM 11">11</div>
+                    <div class="seg" style="width:12%; background:#7f56da;" title="Panel 9">9</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="top-cand">
+                    <div class="avatar avatar-xs"><div class="avatar-title">JT</div></div>
+                    <div><div class="nm">Jonas T.</div><div class="sc">88/100 · panel scheduled</div></div>
+                  </div>
+                </td>
+                <td><span class="status-dot" style="background:var(--bs-danger);"></span><span class="text-danger fw-semibold">SLA breach</span></td>
+                <td class="text-end">
+                  <div class="row-actions">
+                    <button title="Escalate" style="color:var(--bs-danger); border-color:rgba(var(--bs-danger-rgb),0.3);"><i class="bx bx-bell"></i></button>
+                    <button title="Open"><i class="bx bx-link-external"></i></button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 3 -->
+              <tr>
+                <td><span class="req-id">REQ-2156</span></td>
+                <td>
+                  <div class="req-role">Account Executive · Enterprise</div>
+                  <div class="req-role-sub">L4 · Dubai · MENA</div>
+                </td>
+                <td><span class="badge badge-soft-primary">Sales</span></td>
+                <td>
+                  <div class="owner-stack">
+                    <div class="avatar avatar-xs"><div class="avatar-title rounded-circle bg-purple-subtle text-purple">RC</div></div>
+                    <div><div class="name">R. Chen</div><div class="role">Regional VP</div></div>
+                  </div>
+                </td>
+                <td><span class="days-pill ok">14d <span class="sla">/ 30</span></span></td>
+                <td>
+                  <div class="mini-pipe">
+                    <div class="seg" style="width:40%; background:#1c84ee;" title="Applied 24">24</div>
+                    <div class="seg" style="width:25%; background:#4ecac2;" title="Screen 15">15</div>
+                    <div class="seg" style="width:20%; background:#ff6c2f;" title="HM 12">12</div>
+                    <div class="seg" style="width:10%; background:#7f56da;" title="Panel 6">6</div>
+                    <div class="seg" style="width:5%;  background:#22c55e;" title="Offer 3">3</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="top-cand">
+                    <div class="avatar avatar-xs"><div class="avatar-title">DF</div></div>
+                    <div><div class="nm">Diego Fernández</div><div class="sc">91/100 · offer out</div></div>
+                  </div>
+                </td>
+                <td><span class="status-dot" style="background:var(--bs-primary);"></span><span class="text-emphasis fw-semibold">Hot</span></td>
+                <td class="text-end">
+                  <div class="row-actions"><button><i class="bx bx-link-external"></i></button><button><i class="bx bx-dots-vertical-rounded"></i></button></div>
+                </td>
+              </tr>
+
+              <!-- Row 4 -->
+              <tr>
+                <td><span class="req-id">REQ-2199</span></td>
+                <td>
+                  <div class="req-role">Product Manager · Growth</div>
+                  <div class="req-role-sub">L5 · Hybrid London</div>
+                </td>
+                <td><span class="badge badge-soft-info">Product</span></td>
+                <td>
+                  <div class="owner-stack">
+                    <div class="avatar avatar-xs"><div class="avatar-title rounded-circle bg-info-subtle text-info">LP</div></div>
+                    <div><div class="name">L. Park</div><div class="role">Head of Growth</div></div>
+                  </div>
+                </td>
+                <td><span class="days-pill ok">21d <span class="sla">/ 40</span></span></td>
+                <td>
+                  <div class="mini-pipe">
+                    <div class="seg" style="width:38%; background:#1c84ee;">19</div>
+                    <div class="seg" style="width:24%; background:#4ecac2;">12</div>
+                    <div class="seg" style="width:22%; background:#ff6c2f;">11</div>
+                    <div class="seg" style="width:16%; background:#7f56da;">8</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="top-cand">
+                    <div class="avatar avatar-xs"><div class="avatar-title">PS</div></div>
+                    <div><div class="nm">Priya Sharma</div><div class="sc">86/100 · onsite Thu</div></div>
+                  </div>
+                </td>
+                <td><span class="status-dot" style="background:var(--bs-success);"></span><span class="text-success fw-semibold">On track</span></td>
+                <td class="text-end">
+                  <div class="row-actions"><button><i class="bx bx-link-external"></i></button><button><i class="bx bx-dots-vertical-rounded"></i></button></div>
+                </td>
+              </tr>
+
+              <!-- Row 5: Stalled -->
+              <tr>
+                <td><span class="req-id">REQ-2072</span></td>
+                <td>
+                  <div class="req-role">Senior UX Researcher</div>
+                  <div class="req-role-sub">L5 · Remote EMEA</div>
+                </td>
+                <td><span class="badge badge-soft-purple">Design</span></td>
+                <td>
+                  <div class="owner-stack">
+                    <div class="avatar avatar-xs"><div class="avatar-title rounded-circle bg-secondary-subtle text-emphasis">EM</div></div>
+                    <div><div class="name">E. Mendes</div><div class="role">Design Director</div></div>
+                  </div>
+                </td>
+                <td><span class="days-pill warn">41d <span class="sla">/ 45</span></span></td>
+                <td>
+                  <div class="mini-pipe">
+                    <div class="seg" style="width:60%; background:#1c84ee;">28</div>
+                    <div class="seg" style="width:20%; background:#4ecac2;">9</div>
+                    <div class="seg" style="width:14%; background:#ff6c2f;">7</div>
+                    <div class="seg" style="width:6%;  background:#7f56da;">3</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="top-cand">
+                    <div class="avatar avatar-xs"><div class="avatar-title">AH</div></div>
+                    <div><div class="nm">Anya H.</div><div class="sc">79/100 · awaiting HM</div></div>
+                  </div>
+                </td>
+                <td><span class="status-dot" style="background:#b07700;"></span><span class="text-warning fw-semibold">Stalled</span></td>
+                <td class="text-end">
+                  <div class="row-actions"><button><i class="bx bx-link-external"></i></button><button><i class="bx bx-dots-vertical-rounded"></i></button></div>
+                </td>
+              </tr>
+
+              <!-- Row 6 -->
+              <tr>
+                <td><span class="req-id">REQ-2211</span></td>
+                <td>
+                  <div class="req-role">Sales Development Rep</div>
+                  <div class="req-role-sub">L3 · Dubai · MENA outbound</div>
+                </td>
+                <td><span class="badge badge-soft-primary">Sales</span></td>
+                <td>
+                  <div class="owner-stack">
+                    <div class="avatar avatar-xs"><div class="avatar-title rounded-circle bg-blue-subtle text-blue">YM</div></div>
+                    <div><div class="name">Y. Mansour</div><div class="role">Sales Manager</div></div>
+                  </div>
+                </td>
+                <td><span class="days-pill ok">9d <span class="sla">/ 25</span></span></td>
+                <td>
+                  <div class="mini-pipe">
+                    <div class="seg" style="width:55%; background:#1c84ee;">38</div>
+                    <div class="seg" style="width:25%; background:#4ecac2;">17</div>
+                    <div class="seg" style="width:14%; background:#ff6c2f;">10</div>
+                    <div class="seg" style="width:6%;  background:#7f56da;">4</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="top-cand">
+                    <div class="avatar avatar-xs"><div class="avatar-title">KO</div></div>
+                    <div><div class="nm">Kwame Owusu</div><div class="sc">82/100 · screen due</div></div>
+                  </div>
+                </td>
+                <td><span class="status-dot" style="background:var(--bs-success);"></span><span class="text-success fw-semibold">On track</span></td>
+                <td class="text-end">
+                  <div class="row-actions"><button><i class="bx bx-link-external"></i></button><button><i class="bx bx-dots-vertical-rounded"></i></button></div>
+                </td>
+              </tr>
+
+              <!-- Row 7 -->
+              <tr>
+                <td><span class="req-id">REQ-2180</span></td>
+                <td>
+                  <div class="req-role">Data Platform Engineer</div>
+                  <div class="req-role-sub">L5 · Abu Dhabi · Data</div>
+                </td>
+                <td><span class="badge badge-soft-blue">Engineering</span></td>
+                <td>
+                  <div class="owner-stack">
+                    <div class="avatar avatar-xs"><div class="avatar-title rounded-circle bg-success-subtle text-success">AK</div></div>
+                    <div><div class="name">A. Khoury</div><div class="role">Director, Platform</div></div>
+                  </div>
+                </td>
+                <td><span class="days-pill ok">17d <span class="sla">/ 45</span></span></td>
+                <td>
+                  <div class="mini-pipe">
+                    <div class="seg" style="width:48%; background:#1c84ee;">22</div>
+                    <div class="seg" style="width:28%; background:#4ecac2;">13</div>
+                    <div class="seg" style="width:18%; background:#ff6c2f;">8</div>
+                    <div class="seg" style="width:6%;  background:#7f56da;">3</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="top-cand">
+                    <div class="avatar avatar-xs"><div class="avatar-title">RB</div></div>
+                    <div><div class="nm">Rohit Balaji</div><div class="sc">81/100 · HM screen</div></div>
+                  </div>
+                </td>
+                <td><span class="status-dot" style="background:var(--bs-success);"></span><span class="text-success fw-semibold">On track</span></td>
+                <td class="text-end">
+                  <div class="row-actions"><button><i class="bx bx-link-external"></i></button><button><i class="bx bx-dots-vertical-rounded"></i></button></div>
+                </td>
+              </tr>
+
+              <!-- Row 8 -->
+              <tr>
+                <td><span class="req-id">REQ-2065</span></td>
+                <td>
+                  <div class="req-role">Operations Lead · Logistics</div>
+                  <div class="req-role-sub">L5 · Riyadh</div>
+                </td>
+                <td><span class="badge badge-soft-warning">Operations</span></td>
+                <td>
+                  <div class="owner-stack">
+                    <div class="avatar avatar-xs"><div class="avatar-title rounded-circle bg-danger-subtle text-danger">MA</div></div>
+                    <div><div class="name">M. Al-Faisal</div><div class="role">COO Office</div></div>
+                  </div>
+                </td>
+                <td><span class="days-pill over">61d <span class="sla">/ 45</span></span></td>
+                <td>
+                  <div class="mini-pipe">
+                    <div class="seg" style="width:75%; background:#1c84ee;">14</div>
+                    <div class="seg" style="width:15%; background:#4ecac2;">3</div>
+                    <div class="seg" style="width:10%; background:#ff6c2f;">2</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="top-cand">
+                    <div class="text-muted fs-12"><i class="bx bx-error-circle"></i> no shortlist yet</div>
+                  </div>
+                </td>
+                <td><span class="status-dot" style="background:var(--bs-danger);"></span><span class="text-danger fw-semibold">Blocked</span></td>
+                <td class="text-end">
+                  <div class="row-actions"><button><i class="bx bx-link-external"></i></button><button><i class="bx bx-dots-vertical-rounded"></i></button></div>
+                </td>
+              </tr>
+
+              <!-- Row 9 -->
+              <tr>
+                <td><span class="req-id">REQ-2222</span></td>
+                <td>
+                  <div class="req-role">Frontend Engineer</div>
+                  <div class="req-role-sub">L4 · Remote · Web platform</div>
+                </td>
+                <td><span class="badge badge-soft-blue">Engineering</span></td>
+                <td>
+                  <div class="owner-stack">
+                    <div class="avatar avatar-xs"><div class="avatar-title rounded-circle bg-primary-subtle text-primary">TN</div></div>
+                    <div><div class="name">T. Nguyen</div><div class="role">EM, Web</div></div>
+                  </div>
+                </td>
+                <td><span class="days-pill ok">6d <span class="sla">/ 40</span></span></td>
+                <td>
+                  <div class="mini-pipe">
+                    <div class="seg" style="width:80%; background:#1c84ee;">31</div>
+                    <div class="seg" style="width:20%; background:#4ecac2;">8</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="top-cand">
+                    <div class="text-muted fs-12"><i class="bx bx-time"></i> sourcing in progress</div>
+                  </div>
+                </td>
+                <td><span class="status-dot" style="background:var(--bs-info);"></span><span class="text-info fw-semibold">New</span></td>
+                <td class="text-end">
+                  <div class="row-actions"><button><i class="bx bx-link-external"></i></button><button><i class="bx bx-dots-vertical-rounded"></i></button></div>
+                </td>
+              </tr>
+
+              <!-- Row 10 -->
+              <tr>
+                <td><span class="req-id">REQ-2167</span></td>
+                <td>
+                  <div class="req-role">Product Designer</div>
+                  <div class="req-role-sub">L4 · Hybrid Dubai</div>
+                </td>
+                <td><span class="badge badge-soft-purple">Design</span></td>
+                <td>
+                  <div class="owner-stack">
+                    <div class="avatar avatar-xs"><div class="avatar-title rounded-circle bg-purple-subtle text-purple">EM</div></div>
+                    <div><div class="name">E. Mendes</div><div class="role">Design Director</div></div>
+                  </div>
+                </td>
+                <td><span class="days-pill ok">23d <span class="sla">/ 40</span></span></td>
+                <td>
+                  <div class="mini-pipe">
+                    <div class="seg" style="width:42%; background:#1c84ee;">18</div>
+                    <div class="seg" style="width:25%; background:#4ecac2;">11</div>
+                    <div class="seg" style="width:18%; background:#ff6c2f;">8</div>
+                    <div class="seg" style="width:10%; background:#7f56da;">4</div>
+                    <div class="seg" style="width:5%;  background:#22c55e;">2</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="top-cand">
+                    <div class="avatar avatar-xs"><div class="avatar-title">SC</div></div>
+                    <div><div class="nm">Sophie Cheng</div><div class="sc">89/100 · ref check</div></div>
+                  </div>
+                </td>
+                <td><span class="status-dot" style="background:var(--bs-success);"></span><span class="text-success fw-semibold">On track</span></td>
+                <td class="text-end">
+                  <div class="row-actions"><button><i class="bx bx-link-external"></i></button><button><i class="bx bx-dots-vertical-rounded"></i></button></div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-footer d-flex justify-content-between align-items-center">
+          <div class="fs-12 text-muted">Showing <b class="text-emphasis">10</b> of <b class="text-emphasis">23</b> open requisitions · 14 are mine</div>
+          <ul class="pagination m-0" style="display:inline-flex; gap:4px; list-style:none; padding:0;">
+            <li><a href="#" class="btn btn-sm btn-soft-secondary"><i class="bx bx-left-arrow-alt"></i></a></li>
+            <li><a href="#" class="btn btn-sm btn-soft-primary">1</a></li>
+            <li><a href="#" class="btn btn-sm btn-soft-secondary">2</a></li>
+            <li><a href="#" class="btn btn-sm btn-soft-secondary">3</a></li>
+            <li><a href="#" class="btn btn-sm btn-soft-secondary"><i class="bx bx-right-arrow-alt"></i></a></li>
+          </ul>
+        </div>
+      </div>
+
+    </main>
+
+  </div><!-- /.workspace -->
+</div><!-- /.app-wrapper -->
+
+<script>
+  // Topbar burger toggles sidebar collapse
+  document.getElementById('burgerBtn').addEventListener('click', () => {
+    document.body.classList.toggle('nav-collapsed');
+  });
+
+  // Theme toggle
+  const themeBtn = document.getElementById('themeBtn');
+  const themeIcon = document.getElementById('themeIcon');
+  themeBtn.addEventListener('click', () => {
+    const html = document.documentElement;
+    const next = html.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-bs-theme', next);
+    themeIcon.setAttribute('icon', next === 'dark' ? 'solar:sun-bold-duotone' : 'solar:moon-bold-duotone');
+  });
+
+  // Period tab toggle (visual only)
+  document.querySelectorAll('.period-tabs').forEach(group => {
+    group.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  });
+
+  // Requisition rows → requisition.html (prototype: all reqs open the same view)
+  document.querySelectorAll('.req-table tbody tr').forEach(row => {
+    row.style.cursor = 'pointer';
+    row.addEventListener('click', (e) => {
+      if (e.target.closest('.row-actions') || e.target.closest('a') || e.target.closest('button')) return;
+      window.location.href = 'requisition.html';
+    });
+  });
+
+  // Action queue rows → for prototype, link to requisition.html (deep-links to req issues)
+  document.querySelectorAll('.action-row').forEach(row => {
+    row.addEventListener('click', () => { window.location.href = 'requisition.html'; });
+  });
+
+  // Today agenda items → requisition.html
+  document.querySelectorAll('.agenda-item').forEach(row => {
+    row.addEventListener('click', () => { window.location.href = 'requisition.html'; });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="utf-8" />
+<title>Talent Intelligence — Hiring Stats</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css">
+<script src="https://code.iconify.design/iconify-icon/1.0.8/iconify-icon.min.js"></script>
+<style>
+/* =====================================================================
+   Talent Intelligence — Hiring Stats (analytics page)
+   Same Larkon design system as dashboard.html
+   ===================================================================== */
+:root {
+  --bs-primary: #ff6c2f;          --bs-primary-rgb: 255,108,47;
+  --bs-secondary: #5d7186;        --bs-secondary-rgb: 93,113,134;
+  --bs-success: #22c55e;          --bs-success-rgb: 34,197,94;
+  --bs-warning: #f9b931;          --bs-warning-rgb: 249,185,49;
+  --bs-danger:  #ef5f5f;          --bs-danger-rgb: 239,95,95;
+  --bs-info:    #4ecac2;          --bs-info-rgb: 78,202,194;
+  --bs-light:   #eef2f7;          --bs-light-rgb: 238,242,247;
+  --bs-dark:    #323a46;          --bs-dark-rgb: 50,58,70;
+  --bs-purple:  #7f56da;          --bs-purple-rgb: 127,86,218;
+  --bs-blue:    #1c84ee;          --bs-blue-rgb: 28,132,238;
+
+  --bs-body-bg: #f9f7f4;
+  --bs-body-color: #5d7186;
+  --bs-body-color-rgb: 93,113,134;
+  --bs-emphasis-color: #313b5e;
+  --bs-heading-color: #313b5e;
+  --bs-border-color: #e9ebef;
+
+  --cv-card-bg: #ffffff;
+  --cv-card-shadow: 0px 3px 4px 0px rgba(0, 0, 0, 0.03);
+
+  --bs-border-radius:    .75rem;
+  --bs-border-radius-sm: .5rem;
+  --bs-border-radius-lg: 1rem;
+
+  --cv-topbar-h: 72px;
+  --cv-sidebar-w: 260px;
+  --cv-sidebar-w-collapsed: 76px;
+
+  --cv-sidebar-bg: #f8f5f1;
+  --cv-sidebar-text: #797b97;
+  --cv-sidebar-text-hover: #313b5e;
+  --cv-topbar-bg: #f9f7f7;
+  --cv-topbar-border: #ebe7e2;
+
+  --cv-font-display: "Play", system-ui, sans-serif;
+  --cv-font-body:    "Hanken Grotesk", system-ui, sans-serif;
+  --cv-font-mono:    "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --bs-font-sans-serif: var(--cv-font-body);
+  --bs-body-font-family: var(--cv-font-body);
+  --bs-body-font-size: 0.875rem;
+}
+
+[data-bs-theme="dark"] {
+  --bs-body-bg: #1e242c;
+  --bs-body-color: #aab8c5;
+  --bs-emphasis-color: #ffffff;
+  --bs-heading-color: #ffffff;
+  --bs-border-color: #2f3944;
+  --cv-card-bg: #262d34;
+  --cv-sidebar-bg: #262d34;
+  --cv-sidebar-text: #9097a7;
+  --cv-sidebar-text-hover: #ffffff;
+  --cv-topbar-bg: #22282e;
+  --cv-topbar-border: #2f3944;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  font-family: var(--cv-font-body);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--bs-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ==================== LAYOUT (mirrors dashboard.html) ==================== */
+.app-wrapper { display: flex; min-height: 100vh; }
+
+.main-nav {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--cv-sidebar-w); z-index: 40;
+  background: var(--cv-sidebar-bg);
+  border-right: 1px solid var(--bs-border-color);
+  display: flex; flex-direction: column;
+  overflow-x: hidden;
+}
+body.nav-collapsed .main-nav { width: var(--cv-sidebar-w-collapsed); }
+body.nav-collapsed .main-nav .nav-text,
+body.nav-collapsed .main-nav .nav-group-label,
+body.nav-collapsed .main-nav .nav-brand-text,
+body.nav-collapsed .main-nav .nav-user-meta { display: none; }
+
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  padding: 18px 22px 16px;
+  font-family: var(--cv-font-display);
+  font-weight: 700; font-size: 18px;
+  color: var(--bs-emphasis-color);
+  border-bottom: 1px solid var(--bs-border-color);
+}
+.nav-brand .nav-brand-mark {
+  width: 32px; height: 32px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--bs-primary); color: #fff;
+  border-radius: 8px; font-size: 16px; font-weight: 700;
+  flex-shrink: 0;
+}
+.nav-brand .nav-brand-text em { color: var(--bs-primary); font-style: normal; }
+
+.nav-group-label {
+  font-size: 10.5px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: rgba(var(--bs-body-color-rgb), 0.55);
+  padding: 18px 22px 6px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 18px;
+  margin: 1px 12px;
+  border-radius: 8px;
+  font-size: 13.5px; font-weight: 500;
+  color: var(--cv-sidebar-text);
+  cursor: pointer; user-select: none;
+  background: transparent; border: none; text-align: left; width: calc(100% - 24px);
+  text-decoration: none !important;
+}
+.nav-item iconify-icon { font-size: 18px; flex-shrink: 0; width: 18px; }
+.nav-item:hover { color: var(--cv-sidebar-text-hover); background: rgba(var(--bs-primary-rgb), 0.06); }
+.nav-item.active { color: var(--bs-primary); font-weight: 600; background: rgba(var(--bs-primary-rgb), 0.10); }
+.nav-pill {
+  margin-left: auto;
+  font-size: 10.5px; font-weight: 700;
+  padding: 2px 7px; border-radius: 999px;
+  background: rgba(var(--bs-danger-rgb),0.14); color: var(--bs-danger);
+}
+.nav-spacer { flex: 1; }
+.nav-user {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--bs-border-color);
+  margin-top: auto;
+}
+.nav-user-meta .name { font-weight: 600; color: var(--bs-emphasis-color); font-size: 13px; line-height: 1.2; }
+.nav-user-meta .role { font-size: 11.5px; color: rgba(var(--bs-body-color-rgb),0.7); }
+
+.workspace {
+  margin-left: var(--cv-sidebar-w);
+  width: calc(100% - var(--cv-sidebar-w));
+}
+body.nav-collapsed .workspace { margin-left: var(--cv-sidebar-w-collapsed); width: calc(100% - var(--cv-sidebar-w-collapsed)); }
+
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  height: var(--cv-topbar-h);
+  background: var(--cv-topbar-bg);
+  border-bottom: 1px solid var(--cv-topbar-border);
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 24px;
+}
+.topbar-burger {
+  background: transparent; border: none; padding: 6px;
+  color: var(--bs-body-color); cursor: pointer; font-size: 22px;
+  border-radius: 6px;
+}
+.topbar-burger:hover { background: rgba(var(--bs-primary-rgb), 0.08); color: var(--bs-primary); }
+.topbar-search { position: relative; flex: 0 1 360px; }
+.topbar-search .bx { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: rgba(var(--bs-body-color-rgb),0.55); font-size: 16px; }
+.topbar-search input {
+  width: 100%; padding: 8px 12px 8px 36px;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 8px;
+  background: var(--cv-card-bg);
+  font-size: 13px; color: var(--bs-body-color);
+}
+.topbar-spacer { flex: 1; }
+.topbar-icon-btn {
+  width: 38px; height: 38px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: none; border-radius: 50%;
+  color: var(--bs-body-color); font-size: 20px; cursor: pointer;
+  position: relative;
+}
+.topbar-icon-btn:hover { background: rgba(var(--bs-primary-rgb), 0.08); color: var(--bs-primary); }
+.topbar-user {
+  display: flex; align-items: center; gap: 10px; padding: 4px 6px 4px 10px;
+  border-radius: 30px; cursor: pointer;
+}
+.topbar-user .name { font-size: 13px; font-weight: 600; color: var(--bs-emphasis-color); line-height: 1.1; }
+.topbar-user .sub { font-size: 11px; color: rgba(var(--bs-body-color-rgb),0.7); }
+
+.main-content { padding: 24px 32px 80px; max-width: 1560px; }
+
+.page-header {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  margin-bottom: 24px;
+}
+.page-header .crumbs {
+  font-size: 12.5px; color: rgba(var(--bs-body-color-rgb),0.8);
+  display: flex; align-items: center; gap: 6px;
+}
+.page-header .crumbs .bx { font-size: 12px; opacity: .6; }
+.page-header .crumbs b { color: var(--bs-emphasis-color); font-weight: 600; }
+.page-header h4 {
+  font-family: var(--cv-font-display);
+  font-size: 22px; margin: 6px 0 0;
+  color: var(--bs-emphasis-color); font-weight: 700;
+}
+.page-header .greet-sub { font-size: 13px; color: rgba(var(--bs-body-color-rgb),0.8); margin-top: 4px; }
+
+.period-tabs {
+  display: inline-flex; align-items: center;
+  background: var(--cv-card-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 8px; padding: 3px;
+}
+.period-tabs button {
+  background: transparent; border: none;
+  font-size: 12px; font-weight: 500;
+  padding: 5px 11px; border-radius: 5px;
+  color: rgba(var(--bs-body-color-rgb),0.8);
+  cursor: pointer;
+}
+.period-tabs button.active { background: rgba(var(--bs-primary-rgb),0.12); color: var(--bs-primary); font-weight: 600; }
+
+/* ==================== CARD ==================== */
+.card {
+  background: var(--cv-card-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  box-shadow: var(--cv-card-shadow);
+  margin-bottom: 1.5rem;
+}
+.row > [class*="col-"] > .card { margin-bottom: 0; }
+.row > [class*="col-"] { display: flex; }
+.row > [class*="col-"] > .card { flex: 1 1 auto; width: 100%; }
+.card-header {
+  background: transparent;
+  border-bottom: 1px solid var(--bs-border-color);
+  padding: 14px 20px;
+  display: flex; align-items: center; gap: 8px;
+}
+.card-title {
+  font-family: var(--cv-font-display);
+  font-size: 15px; font-weight: 600;
+  color: var(--bs-emphasis-color);
+  line-height: 1.3; margin: 0;
+}
+.card-body { padding: 20px; }
+.card-footer { background: transparent; border-top: 1px solid var(--bs-border-color); padding: 12px 20px; }
+
+.btn { font-weight: 500; font-size: 13.5px; padding: 7px 14px; border-radius: var(--bs-border-radius-sm); border: 1px solid transparent; box-shadow: none !important; }
+.btn-sm { padding: 5px 10px; font-size: 12.5px; }
+.btn-primary { background: var(--bs-primary); color: #fff; border-color: var(--bs-primary); }
+.btn-primary:hover { background: #ed5a1f; border-color: #ed5a1f; color: #fff; }
+.btn-soft-primary   { background: rgba(var(--bs-primary-rgb),  0.12); color: var(--bs-primary); }
+.btn-soft-secondary { background: rgba(var(--bs-secondary-rgb),0.12); color: var(--bs-secondary); }
+.btn-soft-secondary:hover { background: var(--bs-secondary); color: #fff; }
+
+.badge { font-weight: 500; font-size: 11px; padding: 4px 9px; border-radius: 6px; }
+.badge-soft-primary   { background: rgba(var(--bs-primary-rgb),  0.16); color: var(--bs-primary); }
+.badge-soft-success   { background: rgba(var(--bs-success-rgb),  0.16); color: #1a8f47; }
+.badge-soft-warning   { background: rgba(var(--bs-warning-rgb),  0.20); color: #b07700; }
+.badge-soft-danger    { background: rgba(var(--bs-danger-rgb),   0.16); color: var(--bs-danger); }
+.badge-soft-info      { background: rgba(var(--bs-info-rgb),     0.18); color: #2ea59b; }
+.badge-soft-secondary { background: rgba(var(--bs-secondary-rgb),0.16); color: var(--bs-secondary); }
+.badge-soft-purple    { background: rgba(var(--bs-purple-rgb),   0.16); color: var(--bs-purple); }
+.badge-soft-blue      { background: rgba(var(--bs-blue-rgb),     0.16); color: var(--bs-blue); }
+
+.bg-primary-subtle   { background-color: rgba(var(--bs-primary-rgb),  0.10) !important; }
+.bg-success-subtle   { background-color: rgba(var(--bs-success-rgb),  0.10) !important; }
+.bg-blue-subtle      { background-color: rgba(var(--bs-blue-rgb),     0.10) !important; }
+.bg-purple-subtle    { background-color: rgba(var(--bs-purple-rgb),   0.10) !important; }
+
+.text-primary { color: var(--bs-primary) !important; }
+.text-success { color: #1a8f47 !important; }
+.text-warning { color: #b07700 !important; }
+.text-danger  { color: var(--bs-danger) !important; }
+.text-info    { color: #2ea59b !important; }
+.text-purple  { color: var(--bs-purple) !important; }
+.text-blue    { color: var(--bs-blue) !important; }
+.text-muted   { color: rgba(var(--bs-body-color-rgb), 0.75) !important; }
+.text-emphasis { color: var(--bs-emphasis-color) !important; }
+.fw-semibold { font-weight: 600 !important; }
+.font-display { font-family: var(--cv-font-display) !important; }
+.font-mono { font-family: var(--cv-font-mono) !important; }
+.fs-11 { font-size: 11px !important; }
+.fs-12 { font-size: 12px !important; }
+.fs-13 { font-size: 13px !important; }
+.fs-18 { font-size: 18px !important; }
+
+.avatar { display: inline-flex; align-items: center; justify-content: center; }
+.avatar-xs { width: 1.5rem; height: 1.5rem; font-size: 10px; }
+.avatar-sm { width: 2.25rem; height: 2.25rem; font-size: 12px; }
+.avatar-title { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; font-family: var(--cv-font-display); font-weight: 700; border-radius: inherit; color: inherit; }
+
+/* ==================== KPI STAT CARDS ==================== */
+.kpi-card .card-body { padding: 18px 20px 16px; }
+.kpi-card .icon-wrap {
+  width: 46px; height: 46px;
+  border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 24px;
+}
+.kpi-card .kpi-label {
+  font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: rgba(var(--bs-body-color-rgb),0.7);
+  margin-bottom: 4px;
+}
+.kpi-card .kpi-value {
+  font-family: var(--cv-font-display);
+  font-size: 28px; font-weight: 700; line-height: 1.1;
+  color: var(--bs-emphasis-color);
+}
+.kpi-card .kpi-value .kpi-unit { font-size: 14px; font-weight: 500; color: rgba(var(--bs-body-color-rgb),0.7); margin-left: 3px; }
+.kpi-card .kpi-delta { font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 3px; }
+.kpi-card .card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 20px;
+  background: rgba(var(--bs-light-rgb), 0.4);
+  font-size: 12px;
+}
+
+/* ==================== FUNNEL ==================== */
+.funnel-row {
+  display: grid; grid-template-columns: 160px 1fr 100px 60px;
+  align-items: center; gap: 14px;
+  padding: 11px 0;
+  font-size: 13px;
+}
+.funnel-row + .funnel-row { border-top: 1px dashed var(--bs-border-color); }
+.funnel-row .stage { display: flex; align-items: center; gap: 8px; color: var(--bs-emphasis-color); font-weight: 600; }
+.funnel-row .stage .dot { width: 8px; height: 8px; border-radius: 50%; }
+.funnel-bar {
+  height: 24px; background: rgba(var(--bs-light-rgb), 0.6);
+  border-radius: 4px; position: relative; overflow: hidden;
+}
+.funnel-bar .fill { height: 100%; border-radius: 4px; }
+.funnel-row .num { font-family: var(--cv-font-display); font-weight: 700; color: var(--bs-emphasis-color); text-align: right; }
+.funnel-row .conv { font-size: 11.5px; color: rgba(var(--bs-body-color-rgb),0.7); text-align: right; }
+
+/* ==================== GAUGE ==================== */
+.gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.gauge { position: relative; width: 180px; height: 180px; }
+.gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.gauge .center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.gauge .center .num { font-family: var(--cv-font-display); font-size: 36px; font-weight: 700; line-height: 1; color: var(--bs-emphasis-color); }
+.gauge .center .lbl { font-size: 11px; color: rgba(var(--bs-body-color-rgb),0.75); margin-top: 4px; }
+
+/* ==================== DONUT ==================== */
+.donut-wrap { display: flex; align-items: center; gap: 18px; }
+.donut { position: relative; width: 140px; height: 140px; flex-shrink: 0; }
+.donut svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.donut .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.donut .center .num { font-family: var(--cv-font-display); font-size: 22px; font-weight: 700; color: var(--bs-emphasis-color); line-height: 1; }
+.donut .center .lbl { font-size: 10.5px; color: rgba(var(--bs-body-color-rgb),0.7); margin-top: 3px; text-transform: uppercase; letter-spacing: .04em; }
+.legend { flex: 1; min-width: 0; }
+.legend-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 0;
+  font-size: 12.5px;
+}
+.legend-row + .legend-row { border-top: 1px dashed var(--bs-border-color); }
+.legend-row .sw { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.legend-row .name { color: var(--bs-emphasis-color); font-weight: 500; flex: 1; }
+.legend-row .pct { font-family: var(--cv-font-display); font-weight: 700; color: var(--bs-emphasis-color); }
+
+/* ==================== DEPT HEALTH ==================== */
+.dept-row {
+  display: grid; grid-template-columns: 1fr 50px 60px 50px 70px;
+  gap: 10px; align-items: center;
+  padding: 10px 0;
+  font-size: 12.5px;
+}
+.dept-row + .dept-row { border-top: 1px dashed var(--bs-border-color); }
+.dept-row .nm { color: var(--bs-emphasis-color); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.dept-row .nm .pip { width: 8px; height: 8px; border-radius: 50%; }
+.dept-row .v { text-align: right; font-family: var(--cv-font-mono); font-size: 11.5px; color: var(--bs-emphasis-color); }
+.dept-row .st { text-align: right; }
+
+/* ==================== TREND LINE CHART ==================== */
+.trend-chart { width: 100%; height: 240px; display: block; }
+.trend-legend {
+  display: flex; gap: 18px; flex-wrap: wrap;
+  font-size: 12px; color: rgba(var(--bs-body-color-rgb),0.8);
+  margin-top: 8px;
+}
+.trend-legend .k { display: inline-flex; align-items: center; gap: 6px; }
+.trend-legend .k .sw { width: 12px; height: 3px; border-radius: 2px; }
+
+/* ==================== TIME-TO-FILL BY ROLE ==================== */
+.ttf-row {
+  display: grid; grid-template-columns: 1fr 1fr 60px;
+  gap: 12px; align-items: center;
+  padding: 9px 0;
+  font-size: 12.5px;
+}
+.ttf-row + .ttf-row { border-top: 1px dashed var(--bs-border-color); }
+.ttf-row .nm { color: var(--bs-emphasis-color); font-weight: 600; }
+.ttf-row .bar-wrap { position: relative; height: 18px; background: rgba(var(--bs-light-rgb),0.6); border-radius: 4px; overflow: hidden; }
+.ttf-row .bar-wrap .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+.ttf-row .bar-wrap .sla {
+  position: absolute; top: -3px; bottom: -3px; width: 2px;
+  background: var(--bs-danger);
+}
+.ttf-row .v { text-align: right; font-family: var(--cv-font-mono); font-weight: 600; color: var(--bs-emphasis-color); }
+
+@media (max-width: 992px) {
+  .main-content { padding: 18px 18px 60px; }
+  .funnel-row { grid-template-columns: 130px 1fr 80px 50px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="main-nav">
+    <div class="nav-brand">
+      <span class="nav-brand-mark">T</span>
+      <span class="nav-brand-text">Talent<em>IQ</em></span>
+    </div>
+
+    <div class="nav-group-label">Workspace</div>
+    <a href="dashboard.html" class="nav-item"><iconify-icon icon="solar:widget-5-bold-duotone"></iconify-icon><span class="nav-text">Dashboard</span></a>
+    <a href="requisition.html" class="nav-item"><iconify-icon icon="solar:document-text-bold-duotone"></iconify-icon><span class="nav-text">Requisitions</span><span class="nav-pill" style="background:rgba(var(--bs-primary-rgb),0.14);color:var(--bs-primary);">23</span></a>
+    <button class="nav-item"><iconify-icon icon="solar:users-group-rounded-bold-duotone"></iconify-icon><span class="nav-text">Candidates</span></button>
+    <button class="nav-item"><iconify-icon icon="solar:calendar-bold-duotone"></iconify-icon><span class="nav-text">Interviews</span></button>
+    <button class="nav-item"><iconify-icon icon="solar:inbox-line-bold-duotone"></iconify-icon><span class="nav-text">Inbox</span><span class="nav-pill">19</span></button>
+    <button class="nav-item active"><iconify-icon icon="solar:chart-2-bold-duotone"></iconify-icon><span class="nav-text">Analytics</span></button>
+
+    <div class="nav-group-label">Sourcing</div>
+    <button class="nav-item"><iconify-icon icon="solar:magnifer-bold-duotone"></iconify-icon><span class="nav-text">Talent search</span></button>
+    <button class="nav-item"><iconify-icon icon="solar:hearts-bold-duotone"></iconify-icon><span class="nav-text">Saved lists</span></button>
+    <button class="nav-item"><iconify-icon icon="solar:letter-bold-duotone"></iconify-icon><span class="nav-text">Outreach</span></button>
+
+    <div class="nav-group-label">Admin</div>
+    <button class="nav-item"><iconify-icon icon="solar:settings-bold-duotone"></iconify-icon><span class="nav-text">Settings</span></button>
+    <button class="nav-item"><iconify-icon icon="solar:question-circle-bold-duotone"></iconify-icon><span class="nav-text">Help</span></button>
+
+    <div class="nav-spacer"></div>
+    <div class="nav-user">
+      <div class="avatar avatar-sm"><div class="avatar-title rounded-circle bg-primary-subtle text-primary">NK</div></div>
+      <div class="nav-user-meta">
+        <div class="name">N. Karim</div>
+        <div class="role">Senior Recruiter</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- WORKSPACE -->
+  <div class="workspace">
+
+    <header class="topbar">
+      <button class="topbar-burger" id="burgerBtn" aria-label="Toggle sidebar"><i class="bx bx-menu-alt-left"></i></button>
+      <div class="topbar-search">
+        <i class="bx bx-search"></i>
+        <input type="search" placeholder="Search requisitions, candidates, scorecards…">
+      </div>
+      <div class="topbar-spacer"></div>
+      <button class="topbar-icon-btn" id="themeBtn" title="Toggle theme"><iconify-icon icon="solar:moon-bold-duotone" id="themeIcon"></iconify-icon></button>
+      <button class="topbar-icon-btn" title="Notifications"><iconify-icon icon="solar:bell-bing-bold-duotone"></iconify-icon></button>
+      <div class="topbar-user">
+        <div class="avatar avatar-sm"><div class="avatar-title rounded-circle bg-primary-subtle text-primary" style="font-size:12px;">NK</div></div>
+        <div class="d-none d-md-block">
+          <div class="name">N. Karim</div>
+          <div class="sub">Senior Recruiter · Platform TA</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- Page header -->
+      <div class="page-header">
+        <div>
+          <nav class="crumbs">
+            <i class="bx bx-home-alt-2"></i>
+            <a href="dashboard.html">Workspace</a>
+            <i class="bx bx-chevron-right"></i>
+            <b>Hiring stats</b>
+          </nav>
+          <h4>Hiring stats</h4>
+          <div class="greet-sub">Funnel performance, sources, velocity &amp; departmental health</div>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <div class="period-tabs">
+            <button>7d</button>
+            <button class="active">30d</button>
+            <button>QTD</button>
+            <button>YTD</button>
+            <button>All</button>
+          </div>
+          <button class="btn btn-soft-secondary"><i class="bx bx-filter-alt"></i> Filters</button>
+          <button class="btn btn-soft-secondary"><i class="bx bx-export"></i> Export</button>
+        </div>
+      </div>
+
+      <!-- ===== KPI ROW ===== -->
+      <div class="row g-4 mb-4">
+        <div class="col-xl-3 col-md-6">
+          <div class="card kpi-card">
+            <div class="card-body">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="kpi-label">Open requisitions</div>
+                  <div class="kpi-value">23<span class="kpi-unit">reqs</span></div>
+                </div>
+                <div class="icon-wrap bg-primary-subtle text-primary"><iconify-icon icon="solar:document-text-bold-duotone"></iconify-icon></div>
+              </div>
+              <div class="mt-2 d-flex align-items-center gap-2">
+                <span class="kpi-delta text-success"><i class="bx bxs-up-arrow" style="font-size:9px;"></i> +5 net</span>
+                <span class="text-muted fs-12">this week · 3 hot · 2 stalled</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="text-muted">11 of 14 within SLA</span>
+              <a href="#">View all <i class="bx bx-right-arrow-alt"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+          <div class="card kpi-card">
+            <div class="card-body">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="kpi-label">Active candidates</div>
+                  <div class="kpi-value">412</div>
+                </div>
+                <div class="icon-wrap bg-blue-subtle text-blue"><iconify-icon icon="solar:users-group-rounded-bold-duotone"></iconify-icon></div>
+              </div>
+              <div class="mt-2 d-flex align-items-center gap-2">
+                <span class="kpi-delta text-success"><i class="bx bxs-up-arrow" style="font-size:9px;"></i> +47</span>
+                <span class="text-muted fs-12">vs last week · 73 in interview · 14 at offer</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="text-muted">38% from referral / passive</span>
+              <a href="#">Pipeline <i class="bx bx-right-arrow-alt"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+          <div class="card kpi-card">
+            <div class="card-body">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="kpi-label">Time to fill · median</div>
+                  <div class="kpi-value">31<span class="kpi-unit">days</span></div>
+                </div>
+                <div class="icon-wrap bg-success-subtle text-success"><iconify-icon icon="solar:clock-circle-bold-duotone"></iconify-icon></div>
+              </div>
+              <div class="mt-2 d-flex align-items-center gap-2">
+                <span class="kpi-delta text-success"><i class="bx bxs-down-arrow" style="font-size:9px;"></i> -4d</span>
+                <span class="text-muted fs-12">vs Q1 · 14d under 45d SLA</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="text-muted">P90: 58d · Eng slowest</span>
+              <a href="#">By role <i class="bx bx-right-arrow-alt"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+          <div class="card kpi-card">
+            <div class="card-body">
+              <div class="d-flex align-items-start justify-content-between">
+                <div>
+                  <div class="kpi-label">Offer acceptance · 90d</div>
+                  <div class="kpi-value">86<span class="kpi-unit">%</span></div>
+                </div>
+                <div class="icon-wrap bg-purple-subtle text-purple"><iconify-icon icon="solar:document-add-bold-duotone"></iconify-icon></div>
+              </div>
+              <div class="mt-2 d-flex align-items-center gap-2">
+                <span class="kpi-delta text-danger"><i class="bx bxs-down-arrow" style="font-size:9px;"></i> -2.1%</span>
+                <span class="text-muted fs-12">vs Q1 · 2 declined this week (comp)</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="text-muted">26 of 30 accepted YTD</span>
+              <a href="#">Reasons <i class="bx bx-right-arrow-alt"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== FUNNEL + HIRES TREND ===== -->
+      <div class="row g-4 mb-4">
+        <div class="col-xl-7">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><i class="bx bx-filter-alt text-primary"></i> Pipeline funnel</span>
+              <span class="ms-2 fs-12 text-muted">last 30 days · across 23 open reqs</span>
+              <div class="ms-auto d-flex gap-1">
+                <button class="btn btn-sm btn-soft-secondary">By req</button>
+                <button class="btn btn-sm btn-soft-primary">All</button>
+                <button class="btn btn-sm btn-soft-secondary">By dept</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="funnel-row">
+                <div class="stage"><span class="dot" style="background:var(--bs-blue);"></span> Applied</div>
+                <div class="funnel-bar"><div class="fill" style="width:100%; background:linear-gradient(90deg,#1c84ee,#5aa9ff);"></div></div>
+                <div class="num">1,247</div>
+                <div class="conv">—</div>
+              </div>
+              <div class="funnel-row">
+                <div class="stage"><span class="dot" style="background:#2ea59b;"></span> Sourced / qualified</div>
+                <div class="funnel-bar"><div class="fill" style="width:62%; background:linear-gradient(90deg,#4ecac2,#7fdcd5);"></div></div>
+                <div class="num">773</div>
+                <div class="conv">62%</div>
+              </div>
+              <div class="funnel-row">
+                <div class="stage"><span class="dot" style="background:var(--bs-primary);"></span> Recruiter screen</div>
+                <div class="funnel-bar"><div class="fill" style="width:33%; background:linear-gradient(90deg,#ff6c2f,#ff9a6e);"></div></div>
+                <div class="num">412</div>
+                <div class="conv">53%</div>
+              </div>
+              <div class="funnel-row">
+                <div class="stage"><span class="dot" style="background:#7f56da;"></span> HM screen</div>
+                <div class="funnel-bar"><div class="fill" style="width:21%; background:linear-gradient(90deg,#7f56da,#a585e8);"></div></div>
+                <div class="num">263</div>
+                <div class="conv">64%</div>
+              </div>
+              <div class="funnel-row">
+                <div class="stage"><span class="dot" style="background:#b07700;"></span> Onsite / panel</div>
+                <div class="funnel-bar"><div class="fill" style="width:14%; background:linear-gradient(90deg,#f9b931,#fbcf6b);"></div></div>
+                <div class="num">173</div>
+                <div class="conv">66%</div>
+              </div>
+              <div class="funnel-row">
+                <div class="stage"><span class="dot" style="background:#1a8f47;"></span> Offer extended</div>
+                <div class="funnel-bar"><div class="fill" style="width:5.8%; background:linear-gradient(90deg,#22c55e,#5fda8c);"></div></div>
+                <div class="num">72</div>
+                <div class="conv">41%</div>
+              </div>
+              <div class="funnel-row">
+                <div class="stage"><span class="dot" style="background:#0e6a30;"></span> Hired</div>
+                <div class="funnel-bar"><div class="fill" style="width:5%; background:linear-gradient(90deg,#0e6a30,#1a8f47);"></div></div>
+                <div class="num">62</div>
+                <div class="conv">86%</div>
+              </div>
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center fs-12">
+              <div>
+                <span class="text-muted">Biggest drop-off:</span>
+                <b class="text-emphasis ms-1">HM screen → onsite</b>
+                <span class="text-danger fw-semibold ms-1">(–34%)</span>
+                <span class="text-muted ms-2">vs 90d avg –28% · investigate calibration</span>
+              </div>
+              <a href="#" class="fw-semibold">Drill in <i class="bx bx-right-arrow-alt"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- HIRES TREND -->
+        <div class="col-xl-5">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><i class="bx bx-trending-up text-success"></i> Hires &amp; offers · 12 wk</span>
+              <span class="ms-auto fs-12 text-muted">target 7/wk</span>
+            </div>
+            <div class="card-body">
+              <!-- Inline trend chart -->
+              <svg class="trend-chart" viewBox="0 0 600 240" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="hiresGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#22c55e" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <!-- grid -->
+                <g stroke="#e9ebef" stroke-dasharray="3 4">
+                  <line x1="40" y1="200" x2="590" y2="200"/>
+                  <line x1="40" y1="150" x2="590" y2="150"/>
+                  <line x1="40" y1="100" x2="590" y2="100"/>
+                  <line x1="40" y1="50"  x2="590" y2="50"/>
+                </g>
+                <!-- y labels -->
+                <g font-family="JetBrains Mono, monospace" font-size="9" fill="#94a3b8">
+                  <text x="32" y="204" text-anchor="end">0</text>
+                  <text x="32" y="154" text-anchor="end">4</text>
+                  <text x="32" y="104" text-anchor="end">8</text>
+                  <text x="32" y="54"  text-anchor="end">12</text>
+                </g>
+                <!-- target line -->
+                <line x1="40" y1="113" x2="590" y2="113" stroke="#ff6c2f" stroke-dasharray="4 4" stroke-width="1"/>
+                <text x="585" y="108" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#ff6c2f">target 7</text>
+
+                <!-- Offers extended (light orange bars) -->
+                <g fill="#ff6c2f" fill-opacity="0.25">
+                  <rect x="48"  y="125" width="32" height="75"/>
+                  <rect x="92"  y="113" width="32" height="87"/>
+                  <rect x="136" y="100" width="32" height="100"/>
+                  <rect x="180" y="88"  width="32" height="112"/>
+                  <rect x="224" y="113" width="32" height="87"/>
+                  <rect x="268" y="100" width="32" height="100"/>
+                  <rect x="312" y="75"  width="32" height="125"/>
+                  <rect x="356" y="113" width="32" height="87"/>
+                  <rect x="400" y="88"  width="32" height="112"/>
+                  <rect x="444" y="100" width="32" height="100"/>
+                  <rect x="488" y="75"  width="32" height="125"/>
+                  <rect x="532" y="88"  width="32" height="112"/>
+                </g>
+
+                <!-- Hires line + area -->
+                <path d="M 64 150 L 108 138 L 152 125 L 196 113 L 240 138 L 284 125 L 328 100 L 372 138 L 416 113 L 460 125 L 504 100 L 548 113 L 548 200 L 64 200 Z"
+                      fill="url(#hiresGrad)"/>
+                <path d="M 64 150 L 108 138 L 152 125 L 196 113 L 240 138 L 284 125 L 328 100 L 372 138 L 416 113 L 460 125 L 504 100 L 548 113"
+                      fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- dots -->
+                <g fill="#22c55e">
+                  <circle cx="64"  cy="150" r="3"/>
+                  <circle cx="108" cy="138" r="3"/>
+                  <circle cx="152" cy="125" r="3"/>
+                  <circle cx="196" cy="113" r="3"/>
+                  <circle cx="240" cy="138" r="3"/>
+                  <circle cx="284" cy="125" r="3"/>
+                  <circle cx="328" cy="100" r="3"/>
+                  <circle cx="372" cy="138" r="3"/>
+                  <circle cx="416" cy="113" r="3"/>
+                  <circle cx="460" cy="125" r="3"/>
+                  <circle cx="504" cy="100" r="3"/>
+                  <circle cx="548" cy="113" r="4" stroke="#fff" stroke-width="2"/>
+                </g>
+                <!-- x labels -->
+                <g font-family="JetBrains Mono, monospace" font-size="9" fill="#94a3b8" text-anchor="middle">
+                  <text x="64"  y="222">W1</text>
+                  <text x="152" y="222">W3</text>
+                  <text x="240" y="222">W5</text>
+                  <text x="328" y="222">W7</text>
+                  <text x="416" y="222">W9</text>
+                  <text x="504" y="222">W11</text>
+                </g>
+              </svg>
+              <div class="trend-legend">
+                <span class="k"><span class="sw" style="background:#22c55e;"></span> Hires</span>
+                <span class="k"><span class="sw" style="background:#ff6c2f; opacity:.45;"></span> Offers extended</span>
+                <span class="k"><span class="sw" style="background:#ff6c2f;"></span> Weekly target (7)</span>
+              </div>
+            </div>
+            <div class="card-footer fs-12 d-flex justify-content-between">
+              <span class="text-muted">62 YTD · <b class="text-emphasis">8.7 wk avg</b> · trend +14% vs prior 12 wk</span>
+              <a href="#" class="fw-semibold">Forecast</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== VELOCITY · SOURCES · DEPT HEALTH ===== -->
+      <div class="row g-4 mb-4">
+        <!-- Hiring velocity -->
+        <div class="col-xl-4 col-md-6">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><i class="bx bx-trending-up text-success"></i> Hiring velocity</span>
+              <span class="ms-auto fs-12 text-muted">SLA adherence</span>
+            </div>
+            <div class="card-body">
+              <div class="gauge-wrap">
+                <div class="gauge">
+                  <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(238, 242, 247, 0.9)" stroke-width="9"/>
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="url(#velGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="206 264" />
+                    <defs>
+                      <linearGradient id="velGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ff6c2f"/>
+                        <stop offset="100%" stop-color="#22c55e"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div class="center">
+                    <div class="num">78<span style="font-size:18px;">%</span></div>
+                    <div class="lbl">11 of 14 in SLA</div>
+                  </div>
+                </div>
+                <div class="d-flex w-100 mt-2" style="border-top:1px dashed var(--bs-border-color);">
+                  <div class="text-center flex-fill py-2" style="border-right:1px dashed var(--bs-border-color);">
+                    <div class="fs-11 text-muted">This week</div>
+                    <div class="font-display fw-semibold fs-18 text-emphasis">9<span class="fs-12 text-muted"> hires</span></div>
+                  </div>
+                  <div class="text-center flex-fill py-2" style="border-right:1px dashed var(--bs-border-color);">
+                    <div class="fs-11 text-muted">Last week</div>
+                    <div class="font-display fw-semibold fs-18 text-emphasis">6<span class="fs-12 text-muted"> hires</span></div>
+                  </div>
+                  <div class="text-center flex-fill py-2">
+                    <div class="fs-11 text-muted">Quarter goal</div>
+                    <div class="font-display fw-semibold fs-18 text-primary">62<span class="fs-12 text-muted">/85</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer fs-12 d-flex justify-content-between">
+              <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bs-danger);margin-right:6px;"></span> 2 reqs behind SLA</span>
+              <a href="#" class="fw-semibold">Reschedule</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Source of hire -->
+        <div class="col-xl-4 col-md-6">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><i class="bx bx-pie-chart-alt-2 text-primary"></i> Source of hire</span>
+              <span class="ms-auto fs-12 text-muted">last 90d · 62 hires</span>
+            </div>
+            <div class="card-body">
+              <div class="donut-wrap">
+                <div class="donut">
+                  <svg viewBox="0 0 42 42">
+                    <circle cx="21" cy="21" r="15.915" fill="none" stroke="#1c84ee" stroke-width="6"
+                            stroke-dasharray="38 62" stroke-dashoffset="0"/>
+                    <circle cx="21" cy="21" r="15.915" fill="none" stroke="#ff6c2f" stroke-width="6"
+                            stroke-dasharray="24 76" stroke-dashoffset="-38"/>
+                    <circle cx="21" cy="21" r="15.915" fill="none" stroke="#7f56da" stroke-width="6"
+                            stroke-dasharray="18 82" stroke-dashoffset="-62"/>
+                    <circle cx="21" cy="21" r="15.915" fill="none" stroke="#4ecac2" stroke-width="6"
+                            stroke-dasharray="12 88" stroke-dashoffset="-80"/>
+                    <circle cx="21" cy="21" r="15.915" fill="none" stroke="#f9b931" stroke-width="6"
+                            stroke-dasharray="8 92" stroke-dashoffset="-92"/>
+                  </svg>
+                  <div class="center">
+                    <div class="num">62</div>
+                    <div class="lbl">hires</div>
+                  </div>
+                </div>
+                <div class="legend">
+                  <div class="legend-row">
+                    <span class="sw" style="background:#1c84ee;"></span>
+                    <span class="name">LinkedIn</span>
+                    <span class="pct">38%</span>
+                  </div>
+                  <div class="legend-row">
+                    <span class="sw" style="background:#ff6c2f;"></span>
+                    <span class="name">Referral</span>
+                    <span class="pct">24%</span>
+                  </div>
+                  <div class="legend-row">
+                    <span class="sw" style="background:#7f56da;"></span>
+                    <span class="name">Direct apply</span>
+                    <span class="pct">18%</span>
+                  </div>
+                  <div class="legend-row">
+                    <span class="sw" style="background:#4ecac2;"></span>
+                    <span class="name">Agency</span>
+                    <span class="pct">12%</span>
+                  </div>
+                  <div class="legend-row">
+                    <span class="sw" style="background:#f9b931;"></span>
+                    <span class="name">Job board</span>
+                    <span class="pct">8%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer fs-12 d-flex justify-content-between">
+              <span class="text-muted">Cost per hire (blended): <b class="text-emphasis">$3.4k</b></span>
+              <a href="#" class="fw-semibold">Channel ROI</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dept health -->
+        <div class="col-xl-4 col-md-12">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><i class="bx bx-buildings text-info"></i> Pipeline health by dept</span>
+              <a href="#" class="ms-auto btn btn-sm btn-soft-secondary">All</a>
+            </div>
+            <div class="card-body" style="padding:6px 20px 16px;">
+              <div class="dept-row" style="font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:rgba(var(--bs-body-color-rgb),0.6);">
+                <div>Department</div>
+                <div class="v">Reqs</div>
+                <div class="v">Cands</div>
+                <div class="v">Med d</div>
+                <div class="st">Status</div>
+              </div>
+              <div class="dept-row">
+                <div class="nm"><span class="pip" style="background:#1a8f47;"></span> Engineering</div>
+                <div class="v">9</div><div class="v">287</div><div class="v">32d</div>
+                <div class="st"><span class="badge badge-soft-success">Healthy</span></div>
+              </div>
+              <div class="dept-row">
+                <div class="nm"><span class="pip" style="background:#ff6c2f;"></span> Sales</div>
+                <div class="v">5</div><div class="v">71</div><div class="v">19d</div>
+                <div class="st"><span class="badge badge-soft-primary">Hot</span></div>
+              </div>
+              <div class="dept-row">
+                <div class="nm"><span class="pip" style="background:#1a8f47;"></span> Product</div>
+                <div class="v">4</div><div class="v">56</div><div class="v">28d</div>
+                <div class="st"><span class="badge badge-soft-success">Healthy</span></div>
+              </div>
+              <div class="dept-row">
+                <div class="nm"><span class="pip" style="background:#b07700;"></span> Design</div>
+                <div class="v">2</div><div class="v">31</div><div class="v">41d</div>
+                <div class="st"><span class="badge badge-soft-warning">Watching</span></div>
+              </div>
+              <div class="dept-row">
+                <div class="nm"><span class="pip" style="background:var(--bs-danger);"></span> Operations</div>
+                <div class="v">3</div><div class="v">22</div><div class="v">52d</div>
+                <div class="st"><span class="badge badge-soft-danger">Stalled</span></div>
+              </div>
+              <div class="dept-row">
+                <div class="nm"><span class="pip" style="background:#1a8f47;"></span> G&amp;A</div>
+                <div class="v">0</div><div class="v">—</div><div class="v">—</div>
+                <div class="st"><span class="badge badge-soft-secondary">Idle</span></div>
+              </div>
+            </div>
+            <div class="card-footer fs-12 d-flex justify-content-between">
+              <span class="text-muted"><b class="text-emphasis">Ops</b> needs sourcing boost · 22 candidates / 3 reqs</span>
+              <a href="#" class="fw-semibold">Plan sprint</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TIME TO FILL BY ROLE FAMILY ===== -->
+      <div class="row g-4 mb-4">
+        <div class="col-xl-12">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title"><i class="bx bx-time text-primary"></i> Time-to-fill by role family</span>
+              <span class="ms-2 fs-12 text-muted">median days · SLA shown in red</span>
+              <a href="#" class="ms-auto btn btn-sm btn-soft-secondary">By seniority</a>
+            </div>
+            <div class="card-body">
+
+              <div class="ttf-row">
+                <div class="nm">Engineering · Backend</div>
+                <div class="bar-wrap">
+                  <div class="fill" style="width:65%; background:linear-gradient(90deg,#22c55e,#5fda8c);"></div>
+                  <div class="sla" style="left:75%;"></div>
+                </div>
+                <div class="v">39d <span class="text-muted">/ 45</span></div>
+              </div>
+
+              <div class="ttf-row">
+                <div class="nm">Engineering · ML / Data</div>
+                <div class="bar-wrap">
+                  <div class="fill" style="width:95%; background:linear-gradient(90deg,#ef5f5f,#ff8585);"></div>
+                  <div class="sla" style="left:75%;"></div>
+                </div>
+                <div class="v text-danger">57d <span class="text-muted">/ 45</span></div>
+              </div>
+
+              <div class="ttf-row">
+                <div class="nm">Engineering · Frontend</div>
+                <div class="bar-wrap">
+                  <div class="fill" style="width:50%; background:linear-gradient(90deg,#22c55e,#5fda8c);"></div>
+                  <div class="sla" style="left:67%;"></div>
+                </div>
+                <div class="v">30d <span class="text-muted">/ 40</span></div>
+              </div>
+
+              <div class="ttf-row">
+                <div class="nm">Product Management</div>
+                <div class="bar-wrap">
+                  <div class="fill" style="width:48%; background:linear-gradient(90deg,#22c55e,#5fda8c);"></div>
+                  <div class="sla" style="left:67%;"></div>
+                </div>
+                <div class="v">29d <span class="text-muted">/ 40</span></div>
+              </div>
+
+              <div class="ttf-row">
+                <div class="nm">Design</div>
+                <div class="bar-wrap">
+                  <div class="fill" style="width:72%; background:linear-gradient(90deg,#f9b931,#fbcf6b);"></div>
+                  <div class="sla" style="left:67%;"></div>
+                </div>
+                <div class="v text-warning">43d <span class="text-muted">/ 40</span></div>
+              </div>
+
+              <div class="ttf-row">
+                <div class="nm">Sales · AE</div>
+                <div class="bar-wrap">
+                  <div class="fill" style="width:42%; background:linear-gradient(90deg,#22c55e,#5fda8c);"></div>
+                  <div class="sla" style="left:50%;"></div>
+                </div>
+                <div class="v">25d <span class="text-muted">/ 30</span></div>
+              </div>
+
+              <div class="ttf-row">
+                <div class="nm">Sales · SDR</div>
+                <div class="bar-wrap">
+                  <div class="fill" style="width:30%; background:linear-gradient(90deg,#22c55e,#5fda8c);"></div>
+                  <div class="sla" style="left:42%;"></div>
+                </div>
+                <div class="v">18d <span class="text-muted">/ 25</span></div>
+              </div>
+
+              <div class="ttf-row">
+                <div class="nm">Operations</div>
+                <div class="bar-wrap">
+                  <div class="fill" style="width:103%; background:linear-gradient(90deg,#ef5f5f,#ff8585);"></div>
+                  <div class="sla" style="left:75%;"></div>
+                </div>
+                <div class="v text-danger">62d <span class="text-muted">/ 45</span></div>
+              </div>
+
+            </div>
+            <div class="card-footer fs-12 d-flex justify-content-between">
+              <span class="text-muted"><b class="text-emphasis text-danger">ML / Data</b> and <b class="text-emphasis text-danger">Operations</b> consistently over SLA — sourcing capacity gap</span>
+              <a href="#" class="fw-semibold">Investigate</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+</div>
+
+<script>
+  document.getElementById('burgerBtn').addEventListener('click', () => {
+    document.body.classList.toggle('nav-collapsed');
+  });
+  const themeBtn = document.getElementById('themeBtn');
+  const themeIcon = document.getElementById('themeIcon');
+  themeBtn.addEventListener('click', () => {
+    const html = document.documentElement;
+    const next = html.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-bs-theme', next);
+    themeIcon.setAttribute('icon', next === 'dark' ? 'solar:sun-bold-duotone' : 'solar:moon-bold-duotone');
+  });
+  document.querySelectorAll('.period-tabs').forEach(group => {
+    group.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

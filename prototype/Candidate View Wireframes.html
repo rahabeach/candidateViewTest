@@ -1,0 +1,2162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Candidate View — Wireframes</title>
+<meta name="viewport" content="width=1400" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="cv-style">
+/* Sketchy wireframe system — black ink on cream, magenta + violet accents */
+:root {
+  --ink: #1b1f2a;
+  --ink-soft: #5a6173;
+  --ink-faint: #a4abb8;
+  --paper: #fdfbf4;
+  --paper-2: #f6f1e1;
+  --paper-line: #e9e3cf;
+  --magenta: #ec137b;
+  --violet: #8a27e8;
+  --yellow: #fcd615;
+  --blue: #147cf6;
+  --green: #1f8a5b;
+  --hand: 'Caveat', 'Bradley Hand', cursive;
+  --body: 'Patrick Hand', 'Comic Sans MS', cursive;
+  --sys: 'Figtree', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; }
+
+/* Switcher chrome */
+.app-chrome {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+  padding: 10px 24px;
+  display: flex; align-items: center; gap: 20px;
+}
+.app-chrome .mark { font-family: var(--hand); font-size: 28px; font-weight: 700; transform: rotate(-1.5deg); display: inline-block; }
+.app-chrome .mark em { color: var(--magenta); font-style: normal; }
+.dir-switch { display: flex; gap: 0; margin-left: auto; }
+.dir-switch button {
+  background: var(--paper); border: 2px solid var(--ink); border-right: none;
+  font-family: var(--hand); font-size: 19px; padding: 6px 16px; cursor: pointer;
+  color: var(--ink); position: relative;
+}
+.dir-switch button:last-child { border-right: 2px solid var(--ink); }
+.dir-switch button:hover { background: var(--paper-2); }
+.dir-switch button.active { background: var(--ink); color: var(--paper); }
+.dir-switch button.active::after {
+  content: ''; position: absolute; left: 50%; top: 100%; transform: translateX(-50%);
+  width: 0; height: 0; border: 5px solid transparent; border-top-color: var(--ink); margin-top: 0px;
+}
+.dir-note { font-family: var(--hand); font-size: 16px; color: var(--ink-soft); transform: rotate(-1deg); }
+
+/* Direction container */
+.direction {
+  display: none;
+  padding: 24px 28px 80px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.direction.show { display: block; }
+.direction-header {
+  display: flex; align-items: baseline; gap: 16px;
+  border-bottom: 1.5px dashed var(--ink); padding-bottom: 8px; margin-bottom: 18px;
+}
+.direction-header .num {
+  font-family: var(--hand); font-size: 40px; color: var(--magenta); transform: rotate(-3deg); display: inline-block; font-weight: 700;
+}
+.direction-header h2 { font-family: var(--hand); font-size: 32px; margin: 0; font-weight: 700; }
+.direction-header .tag {
+  font-family: var(--hand); font-size: 16px; color: var(--ink-soft); margin-left: auto;
+  border: 1.5px solid var(--ink); padding: 2px 10px; transform: rotate(0.5deg);
+  background: var(--yellow);
+}
+.direction-header .desc { font-family: var(--body); font-size: 15px; color: var(--ink-soft); margin-top: 4px; }
+
+/* The candidate "page" frame — paper-like with hand-drawn border */
+.page {
+  background: white;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px 12px 16px 12px / 14px 14px 12px 14px;
+  padding: 22px 26px;
+  box-shadow: 6px 8px 0 rgba(27,31,42,0.08);
+  position: relative;
+}
+.page::before {
+  /* corner crease */
+  content: ''; position: absolute; right: -2px; top: -2px;
+  width: 26px; height: 26px;
+  background: linear-gradient(225deg, var(--paper) 50%, transparent 50%);
+  border-bottom: 2px solid var(--ink); border-left: 2px solid var(--ink);
+  border-radius: 0 12px 0 4px;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  font-family: var(--body); font-size: 14px; color: var(--ink-soft);
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.breadcrumb b { color: var(--ink); font-weight: 400; }
+.breadcrumb .arrow { color: var(--ink-faint); }
+.breadcrumb .req-pill {
+  font-family: var(--hand); font-size: 16px; background: var(--violet); color: white;
+  padding: 0 8px; transform: rotate(-1deg); display: inline-block;
+}
+
+/* Candidate header */
+.cand-head {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: end;
+  border-bottom: 1.5px solid var(--ink); padding-bottom: 14px; margin-bottom: 14px;
+}
+.avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--paper-2); border: 2px solid var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--hand); font-weight: 700; font-size: 26px;
+  position: relative;
+}
+.avatar::after { content: ''; position: absolute; bottom: -2px; right: -2px; width: 14px; height: 14px; background: var(--green); border: 2px solid white; border-radius: 50%; }
+.cand-name { font-family: var(--hand); font-size: 44px; font-weight: 700; line-height: 1; margin: 0; }
+.cand-sub { font-family: var(--body); font-size: 15px; color: var(--ink-soft); margin-top: 4px; }
+.cand-sub .marker {
+  font-family: var(--hand); color: var(--magenta); font-size: 18px;
+  border-bottom: 2px solid var(--magenta); padding: 0 3px;
+}
+.cand-meta {
+  display: flex; gap: 18px; font-family: var(--body); font-size: 14px; color: var(--ink-soft);
+}
+.cand-meta b { color: var(--ink); font-weight: 400; }
+
+/* Phase tabs — top level */
+.phase-tabs {
+  display: flex; gap: 14px; align-items: end;
+  border-bottom: 2px solid var(--ink); margin: 4px 0 0 0;
+  position: relative;
+}
+.phase-tab {
+  font-family: var(--hand); font-size: 26px; padding: 6px 18px 4px;
+  background: transparent; border: 2px solid var(--ink); border-bottom: none;
+  border-radius: 14px 14px 0 0; cursor: pointer; margin-bottom: -2px;
+  color: var(--ink-soft); position: relative;
+  display: flex; align-items: center; gap: 10px;
+}
+.phase-tab.active { background: white; color: var(--ink); font-weight: 700; }
+.phase-tab .step { font-family: var(--hand); font-size: 14px; background: var(--ink); color: white; border-radius: 50%; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; }
+.phase-tab.active .step { background: var(--magenta); }
+.phase-tab.done .step { background: var(--green); }
+.phase-tab .tab-sub { font-family: var(--body); font-size: 11px; color: var(--ink-faint); position: absolute; left: 50%; bottom: -18px; transform: translateX(-50%) rotate(-1deg); white-space: nowrap; }
+
+/* Sub tabs */
+.sub-tabs {
+  display: flex; gap: 6px; margin: 22px 0 16px; flex-wrap: wrap;
+  border-bottom: 1px dashed var(--ink-faint); padding-bottom: 6px;
+}
+.sub-tab {
+  font-family: var(--body); font-size: 14px; padding: 4px 12px;
+  background: transparent; border: 1.5px solid transparent; cursor: pointer;
+  border-radius: 18px; color: var(--ink-soft);
+}
+.sub-tab.active { background: var(--ink); color: white; border-color: var(--ink); }
+.sub-tab:not(.active):hover { border-color: var(--ink-faint); }
+.sub-tab .count { font-family: var(--hand); font-size: 13px; opacity: 0.7; margin-left: 4px; }
+
+/* Cards */
+.card {
+  background: white; border: 1.5px solid var(--ink);
+  border-radius: 12px 10px 14px 11px / 12px 12px 10px 12px;
+  padding: 16px 18px; position: relative;
+}
+.card.tinted-magenta { background: linear-gradient(180deg, #fff5fa 0%, white 80%); border-color: var(--magenta); }
+.card.tinted-violet { background: linear-gradient(180deg, #f6effe 0%, white 80%); border-color: var(--violet); }
+.card.tinted-yellow { background: linear-gradient(180deg, #fef9d6 0%, white 80%); }
+.card.dashed { border-style: dashed; }
+.card .card-title {
+  font-family: var(--hand); font-size: 22px; font-weight: 700; margin: 0 0 8px;
+  display: flex; align-items: center; gap: 10px;
+}
+.card .card-title .badge {
+  font-family: var(--hand); font-size: 13px; background: var(--ink); color: white;
+  padding: 1px 8px; border-radius: 10px; font-weight: 400;
+}
+.card .card-title .badge.ai { background: var(--violet); }
+.card .card-title .badge.warn { background: var(--yellow); color: var(--ink); }
+.card .card-title .badge.good { background: var(--green); color: white; }
+.card .card-sub { font-family: var(--body); font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+
+/* Sketch icon — small */
+.sk-ico { display: inline-block; width: 18px; height: 18px; vertical-align: -3px; }
+
+/* Grid layouts */
+.grid { display: grid; gap: 14px; }
+.grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.grid.layout-main { grid-template-columns: minmax(0,1fr) 320px; }
+.grid.layout-main-wide { grid-template-columns: minmax(0,1fr) 360px; }
+
+/* Score bars */
+.dim-row { display: grid; grid-template-columns: 160px 1fr 56px; gap: 12px; align-items: center; padding: 6px 0; }
+.dim-row .name { font-family: var(--body); font-size: 14px; }
+.dim-row .name .wt { font-family: var(--hand); font-size: 13px; color: var(--ink-faint); display: block; margin-top: -3px; }
+.dim-row .bar { position: relative; height: 12px; background: var(--paper-2); border: 1.5px solid var(--ink); border-radius: 8px; overflow: hidden; }
+.dim-row .bar .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--magenta); }
+.dim-row .bar .fill.violet { background: var(--violet); }
+.dim-row .bar .fill.green { background: var(--green); }
+.dim-row .bar .fill.yellow { background: var(--yellow); }
+.dim-row .bar .fill.faint { background: var(--ink-faint); }
+.dim-row .bar .tick { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
+.dim-row .score { font-family: var(--hand); font-weight: 700; font-size: 22px; text-align: right; }
+.dim-row .score .of { font-size: 12px; color: var(--ink-faint); font-weight: 400; }
+
+/* Big circular overall score */
+.overall {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px;
+}
+.overall .ring-wrap { position: relative; width: 130px; height: 130px; }
+.overall .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.overall .ring-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.overall .ring-num b { font-family: var(--hand); font-size: 52px; font-weight: 700; line-height: 1; }
+.overall .ring-num span { font-family: var(--body); font-size: 12px; color: var(--ink-soft); }
+.overall .label { font-family: var(--hand); font-size: 18px; color: var(--ink-soft); transform: rotate(-2deg); }
+
+/* Decision row */
+.decision-bar {
+  display: flex; gap: 10px; align-items: center; padding-top: 14px; margin-top: 12px;
+  border-top: 1.5px dashed var(--ink);
+}
+.decision-bar .lbl { font-family: var(--hand); font-size: 18px; color: var(--ink-soft); }
+.btn {
+  font-family: var(--body); font-size: 15px; padding: 8px 14px;
+  border: 2px solid var(--ink); background: white; cursor: pointer; border-radius: 8px;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn:hover { background: var(--paper-2); }
+.btn.primary { background: var(--magenta); color: white; border-color: var(--magenta); }
+.btn.primary:hover { background: #c81069; }
+.btn.violet { background: var(--violet); color: white; border-color: var(--violet); }
+.btn.ghost { border: 1.5px dashed var(--ink-faint); background: transparent; color: var(--ink-soft); }
+.btn.big { font-size: 17px; padding: 10px 22px; font-family: var(--hand); font-weight: 700; }
+.btn .kbd { font-family: var(--hand); font-size: 12px; opacity: 0.6; border: 1px solid currentColor; border-radius: 3px; padding: 0 4px; margin-left: 4px; }
+
+/* Pros / cons */
+.pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pc-list { padding: 10px 12px; border-left: 3px solid var(--green); background: rgba(31,138,91,0.05); border-radius: 4px; }
+.pc-list.con { border-color: var(--magenta); background: rgba(236,19,123,0.05); }
+.pc-list h5 { font-family: var(--hand); font-size: 18px; margin: 0 0 4px; }
+.pc-list ul { margin: 0; padding: 0 0 0 16px; }
+.pc-list li { font-family: var(--body); font-size: 14px; margin-bottom: 4px; }
+
+/* Pill */
+.pill {
+  font-family: var(--body); font-size: 13px; border: 1.5px solid var(--ink);
+  padding: 0px 9px; border-radius: 18px; background: white;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.pill.good { background: rgba(31,138,91,0.12); border-color: var(--green); color: var(--green); }
+.pill.warn { background: rgba(252,214,21,0.25); border-color: #c4a410; color: #5a4a00; }
+.pill.bad { background: rgba(236,19,123,0.12); border-color: var(--magenta); color: var(--magenta); }
+.pill.violet { background: rgba(138,39,232,0.12); border-color: var(--violet); color: var(--violet); }
+.pill.ghost { border-style: dashed; color: var(--ink-soft); }
+
+/* Histogram */
+.hist { display: flex; align-items: flex-end; gap: 3px; height: 60px; padding: 0 4px; border-bottom: 1.5px solid var(--ink); position: relative; }
+.hist .bar { flex: 1; background: var(--ink-faint); border-radius: 2px 2px 0 0; min-height: 4px; opacity: 0.4; }
+.hist .bar.you { background: var(--magenta); opacity: 1; position: relative; }
+.hist .bar.you::after {
+  content: 'YOU'; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+  font-family: var(--hand); font-size: 13px; color: var(--magenta); font-weight: 700; white-space: nowrap;
+}
+.hist-x { display: flex; justify-content: space-between; font-family: var(--hand); font-size: 12px; color: var(--ink-faint); padding: 2px 4px 0; }
+
+/* Vertical timeline */
+.vtl { position: relative; padding-left: 28px; }
+.vtl::before { content: ''; position: absolute; left: 10px; top: 6px; bottom: 6px; width: 2px; background: var(--ink); }
+.vtl-node { position: relative; padding: 6px 0 16px; }
+.vtl-node::before {
+  content: ''; position: absolute; left: -22px; top: 10px; width: 14px; height: 14px;
+  border-radius: 50%; background: white; border: 2.5px solid var(--ink);
+}
+.vtl-node.done::before { background: var(--magenta); border-color: var(--magenta); }
+.vtl-node.active::before { background: var(--yellow); border-color: var(--ink); box-shadow: 0 0 0 4px rgba(252,214,21,0.4); }
+.vtl-node.future::before { background: white; border-style: dashed; border-color: var(--ink-faint); }
+.vtl-node .vtl-when { font-family: var(--hand); font-size: 13px; color: var(--ink-soft); }
+.vtl-node .vtl-title { font-family: var(--hand); font-size: 19px; font-weight: 700; margin: 0; }
+.vtl-node .vtl-body { font-family: var(--body); font-size: 13px; color: var(--ink-soft); margin-top: 3px; }
+.vtl-node .vtl-actions { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* Sticky note */
+.sticky {
+  font-family: var(--body); font-size: 13px; background: var(--yellow);
+  padding: 10px 12px; border-radius: 2px; position: relative;
+  box-shadow: 2px 3px 0 rgba(0,0,0,0.06);
+  transform: rotate(-1.2deg);
+}
+.sticky b { font-family: var(--hand); display: block; margin-bottom: 4px; font-size: 16px; font-weight: 700; }
+.sticky.violet { background: #e9d6ff; }
+.sticky.pink { background: #ffd9eb; }
+
+/* AI quote */
+.ai-quote {
+  border-left: 3px solid var(--violet); padding: 8px 12px; background: rgba(138,39,232,0.05);
+  font-family: var(--body); font-size: 14px; font-style: italic; color: var(--ink);
+}
+.ai-quote .src { font-style: normal; font-family: var(--hand); font-size: 13px; color: var(--violet); display: block; margin-top: 4px; }
+
+/* Underline scribble */
+.scribble {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6'><path d='M0 3 Q 15 0, 30 3 T 60 3 T 100 3' stroke='%23ec137b' stroke-width='2' fill='none'/></svg>");
+  background-repeat: no-repeat; background-position: 0 90%; background-size: 100% 6px;
+  padding-bottom: 4px;
+}
+
+/* Video frame */
+.video-frame {
+  background: var(--ink); aspect-ratio: 16/9; border-radius: 8px; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 30% 40%, #2c3245 0%, #14171f 100%);
+  border: 2px solid var(--ink); overflow: hidden;
+}
+.video-frame .play {
+  width: 64px; height: 64px; border-radius: 50%; background: white;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--hand); font-size: 30px; color: var(--magenta); border: 2px solid var(--ink);
+  box-shadow: 0 4px 0 rgba(0,0,0,0.4);
+}
+.video-frame .vf-name {
+  position: absolute; bottom: 10px; left: 12px; color: white; font-family: var(--hand); font-size: 16px;
+}
+.video-frame .vf-time {
+  position: absolute; bottom: 10px; right: 12px; color: white; font-family: var(--body); font-size: 12px;
+  background: rgba(0,0,0,0.6); padding: 1px 6px; border-radius: 4px;
+}
+.video-frame .vf-rec {
+  position: absolute; top: 10px; left: 12px; color: white; font-family: var(--hand); font-size: 14px;
+  display: flex; align-items: center; gap: 5px;
+}
+.video-frame .vf-rec .dot { width: 8px; height: 8px; background: var(--magenta); border-radius: 50%; }
+
+/* Mini timeline (horizontal pipeline) */
+.htl { display: flex; align-items: center; padding: 4px 0; }
+.htl .seg { flex: 1; height: 6px; background: var(--paper-2); border: 1.5px solid var(--ink); border-radius: 4px; margin: 0 -1.5px; position: relative; }
+.htl .seg.done { background: var(--magenta); }
+.htl .seg.cur { background: var(--yellow); }
+.htl .label-row { display: flex; padding: 4px 0 0; font-family: var(--body); font-size: 12px; color: var(--ink-soft); }
+.htl .label-row span { flex: 1; text-align: center; }
+.htl .label-row span.cur { color: var(--ink); font-weight: 700; }
+
+/* Compare table */
+.cmp { width: 100%; border-collapse: collapse; font-family: var(--body); font-size: 14px; }
+.cmp th, .cmp td { text-align: left; padding: 8px 8px; border-bottom: 1px dashed var(--ink-faint); }
+.cmp th { font-family: var(--hand); font-size: 16px; color: var(--ink-soft); font-weight: 400; }
+.cmp .you { background: rgba(236,19,123,0.06); border-left: 3px solid var(--magenta); padding-left: 6px; }
+.cmp .me-tag { font-family: var(--hand); font-size: 12px; background: var(--magenta); color: white; padding: 0 5px; border-radius: 8px; margin-left: 4px; }
+.cmp .score-cell { font-family: var(--hand); font-weight: 700; font-size: 18px; }
+
+/* Right rail block */
+.rail-block { margin-bottom: 14px; }
+.rail-block h4 { font-family: var(--hand); font-size: 20px; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+
+/* Annotation arrows */
+.anno {
+  font-family: var(--hand); font-size: 14px; color: var(--violet);
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.anno svg { display: inline; }
+
+/* Layout body */
+.body-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+
+/* Direction 4 specific */
+.chapters { font-family: var(--body); font-size: 13px; }
+.chapters .ch {
+  display: grid; grid-template-columns: 44px 1fr auto; gap: 8px; padding: 8px 6px;
+  border-bottom: 1px dashed var(--ink-faint); cursor: pointer; align-items: center;
+}
+.chapters .ch.active { background: rgba(236,19,123,0.08); border-left: 3px solid var(--magenta); padding-left: 9px; margin-left: -3px; }
+.chapters .ch .ts { font-family: var(--hand); font-size: 14px; color: var(--violet); }
+.chapters .ch .ti { font-weight: 700; font-family: var(--hand); font-size: 16px; }
+.chapters .ch .sc { font-family: var(--hand); font-size: 15px; font-weight: 700; color: var(--green); }
+.chapters .ch .sc.warn { color: var(--magenta); }
+
+/* Direction 2 specific - journey rail */
+.journey { display: grid; grid-template-columns: 220px 1fr; gap: 24px; }
+.journey-rail { position: sticky; top: 100px; align-self: start; }
+
+/* Section heading */
+.section-h {
+  font-family: var(--hand); font-size: 22px; font-weight: 700; margin: 14px 0 8px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-h .h-line { flex: 1; height: 0; border-top: 1.5px dashed var(--ink-faint); }
+.section-h .hint { font-family: var(--body); font-size: 13px; color: var(--ink-soft); font-weight: 400; }
+
+/* Sketch arrow / pointer */
+.arrow-anno {
+  position: absolute; font-family: var(--hand); color: var(--violet); font-size: 14px;
+  display: flex; align-items: center; gap: 4px; pointer-events: none;
+}
+
+/* Small bits */
+.muted { color: var(--ink-soft); }
+.kicker { font-family: var(--body); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.space-y > * + * { margin-top: 10px; }
+.space-y-lg > * + * { margin-top: 16px; }
+
+/* Scorecard mini */
+.scorecard {
+  border: 1.5px solid var(--ink); border-radius: 10px; padding: 12px; background: white;
+}
+.scorecard .sc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.scorecard .sc-head h5 { margin: 0; font-family: var(--hand); font-size: 18px; }
+.scorecard .sc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+.scorecard .sc-grid .sc-item { display: flex; justify-content: space-between; font-family: var(--body); font-size: 13px; }
+.scorecard .sc-grid .sc-item b { font-family: var(--hand); font-size: 16px; font-weight: 700; }
+
+/* Rank badge */
+.rank-badge {
+  display: inline-flex; align-items: baseline; gap: 4px;
+  font-family: var(--hand); font-weight: 700;
+}
+.rank-badge .num { font-size: 36px; color: var(--magenta); line-height: 1; }
+.rank-badge .of { font-size: 16px; color: var(--ink-soft); }
+
+/* Direction 3 compare layout */
+.split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1.5px solid var(--ink); border-radius: 10px; overflow: hidden; }
+.split-2 > div { padding: 14px 16px; }
+.split-2 .me-side { background: rgba(236,19,123,0.04); }
+.split-2 .vs-side { background: rgba(20,124,246,0.04); border-left: 1.5px dashed var(--ink); }
+.split-2 h5 { margin: 0 0 8px; font-family: var(--hand); font-size: 20px; }
+.split-2 .head-row { display: flex; align-items: center; justify-content: space-between; }
+
+/* notes panel */
+.note-input {
+  border: 1.5px dashed var(--ink-faint); border-radius: 8px; padding: 10px;
+  font-family: var(--body); font-size: 13px; color: var(--ink-faint);
+}
+
+/* Footer hint */
+.footer-hint {
+  margin: 20px 0; text-align: center; font-family: var(--hand);
+  font-size: 18px; color: var(--ink-soft);
+}
+
+/* Tweaks panel mount */
+.tweaks-panel { font-family: var(--sys) !important; }
+
+</style>
+</head>
+<body>
+
+<!-- ============== TOP CHROME ============== -->
+<header class="app-chrome">
+  <div class="mark">Candidate View<em>.</em> <span style="font-size:18px;color:var(--ink-soft);">wireframes — 4 directions</span></div>
+  <span class="dir-note" data-screen-label="00 Switcher">↓ same candidate, four ways to tell the story</span>
+  <nav class="dir-switch" role="tablist" aria-label="Direction">
+    <button class="active" data-dir="d1">01 · Verdict-led</button>
+    <button data-dir="d2">02 · Journey</button>
+    <button data-dir="d3">03 · Benchmark split</button>
+    <button data-dir="d4">04 · Evidence cinema</button>
+  </nav>
+</header>
+
+<!-- ===================================================================== -->
+<!-- DIRECTION 1 — VERDICT-LED — THE CALL                                  -->
+<!-- ===================================================================== -->
+<section class="direction show" id="d1" data-screen-label="01 Verdict-led">
+  <div class="direction-header">
+    <span class="num">01</span>
+    <div>
+      <h2>The Call — verdict-led</h2>
+      <div class="desc">AI synthesis & decision is the hero. Everything else proves or disproves it. Single scrolling story; right rail removed.</div>
+    </div>
+    <span class="tag">recommended ↗</span>
+  </div>
+
+  <div class="page">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <span>Reqs</span><span class="arrow">›</span>
+      <span class="req-pill">REQ-2148</span>
+      <span>Senior Backend Engineer</span><span class="arrow">›</span>
+      <span>Position · Platform team</span><span class="arrow">›</span>
+      <b>Maya Rodriguez</b>
+      <span style="margin-left:auto" class="kicker">application app-maya-2148 · day 17 of pipeline</span>
+    </div>
+
+    <!-- Candidate head -->
+    <div class="cand-head">
+      <div class="avatar">MR</div>
+      <div>
+        <h1 class="cand-name">Maya Rodriguez</h1>
+        <div class="cand-sub">Backend Engineer III, Platform — <span class="marker">internal</span> applicant for Senior Backend Engineer</div>
+        <div class="cand-meta" style="margin-top:8px;">
+          <span><b>Owner</b> N. Karim</span>
+          <span><b>Source</b> Internal mobility</span>
+          <span><b>Available</b> 4 weeks</span>
+          <span><b>Location</b> Abu Dhabi · UAE employee</span>
+        </div>
+      </div>
+      <div class="row" style="flex-direction:column;align-items:end;gap:6px;">
+        <span class="pill good">● active</span>
+        <span class="row" style="gap:4px;"><button class="btn ghost">⤴ Share</button><button class="btn ghost">⌃ Archive</button></span>
+      </div>
+    </div>
+
+    <!-- Phase tabs -->
+    <div class="phase-tabs">
+      <button class="phase-tab done"><span class="step">✓</span> Source</button>
+      <button class="phase-tab active"><span class="step">1</span> Evaluate <span class="tab-sub">where we are now</span></button>
+      <button class="phase-tab"><span class="step">2</span> Decide</button>
+      <button class="phase-tab"><span class="step">3</span> Close</button>
+      <span style="margin-left:auto; font-family:var(--hand); font-size:16px; color:var(--ink-soft);">⏱ Avg time-to-decide on this req: <b style="color:var(--ink);">9 days</b> · Maya: <b style="color:var(--magenta);">day 4 of decide window</b></span>
+    </div>
+
+    <!-- Sub tabs under Evaluate -->
+    <div class="sub-tabs">
+      <button class="sub-tab active">Snapshot</button>
+      <button class="sub-tab">Scores <span class="count">(3 dims)</span></button>
+      <button class="sub-tab">Interviews <span class="count">(2 of 4)</span></button>
+      <button class="sub-tab">Résumé</button>
+      <button class="sub-tab">Notes <span class="count">2</span></button>
+      <button class="sub-tab">Files <span class="count">4</span></button>
+      <button class="sub-tab">Comms <span class="count">11</span></button>
+    </div>
+
+    <!-- HERO AI verdict -->
+    <div class="card tinted-violet" style="margin-bottom:14px; position:relative;">
+      <div style="display:grid; grid-template-columns: 1fr 280px; gap: 22px;">
+        <div>
+          <div class="card-title">
+            <span style="font-family:var(--hand); font-size:30px;">AI Verdict</span>
+            <span class="badge ai">synthesis · v3</span>
+            <span class="pill violet">confidence 91%</span>
+          </div>
+          <p style="font-family:var(--body); font-size:17px; line-height:1.5; margin:0 0 12px;">
+            <span class="scribble"><b>Move Maya to the panel round.</b></span>
+            She is the strongest applicant in REQ-2148 on every weighted dimension.
+            Her platform-rewrite evidence and on-call leadership map cleanly onto the requisition's
+            <em>Systems judgment</em> and <em>Technical leadership</em> rubrics, and the technical screen confirmed depth and clear communication.
+            Comp expectations are inside the band; internal-transfer paperwork should run in parallel.
+          </p>
+
+          <div class="pc-grid">
+            <div class="pc-list">
+              <h5>✓ Pros</h5>
+              <ul>
+                <li>Strong systems-design evidence with a directly-applicable platform rewrite</li>
+                <li>Internal candidate; documented mentorship and on-call leadership</li>
+                <li>Hits the comp band; no relocation; available in 4 weeks</li>
+              </ul>
+            </div>
+            <div class="pc-list con">
+              <h5>⚠ Risks</h5>
+              <ul>
+                <li>Limited exposure to high-throughput streaming (Flink, Spark) beyond Kafka basics</li>
+                <li>Has not yet led a multi-team initiative at the portfolio scale we anticipate next year</li>
+                <li>Panel needs to validate staff-level ambiguity handling (HM's open question)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decision card -->
+        <div style="border-left:1.5px dashed var(--violet); padding-left:18px;">
+          <div class="kicker">your move</div>
+          <div style="font-family:var(--hand); font-size:30px; font-weight:700; line-height:1.05; margin: 2px 0 10px;">Make the call</div>
+          <div style="display:grid; gap:8px;">
+            <button class="btn primary big" style="justify-content:flex-start;">→ Advance to Panel <span class="kbd">A</span></button>
+            <button class="btn big" style="justify-content:flex-start;">⏸ Hold for HM sync <span class="kbd">H</span></button>
+            <button class="btn ghost big" style="justify-content:flex-start; color:var(--ink);">✗ Pass with feedback <span class="kbd">P</span></button>
+          </div>
+          <div class="sticky" style="margin-top:14px;">
+            <b>N. Karim flagged</b>
+            Ready paperwork — internal transfer template needs HM sign-off before offer.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Three columns: overall+dims, ranking, pipeline -->
+    <div class="grid cols-3">
+
+      <!-- Scores -->
+      <div class="card">
+        <div class="card-title">Fit scores <span class="badge good">94</span></div>
+        <div class="card-sub">Weighted by REQ-2148 rubric · auto-rolled from interviews + résumé</div>
+        <div style="display:grid; grid-template-columns: auto 1fr; gap: 14px; align-items:center;">
+          <div class="overall">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#eee2c4" stroke-width="9" />
+                <circle cx="50" cy="50" r="42" fill="none" stroke="var(--magenta)" stroke-width="9" stroke-linecap="round"
+                        stroke-dasharray="248 264" />
+              </svg>
+              <div class="ring-num"><b>94</b><span>out of 100</span></div>
+            </div>
+            <div class="label">overall fit</div>
+          </div>
+          <div>
+            <div class="dim-row">
+              <div class="name">Systems design<span class="wt">weight 40%</span></div>
+              <div class="bar"><span class="fill" style="width:95%;"></span><span class="tick" style="left:75%;"></span></div>
+              <div class="score">95<span class="of">/100</span></div>
+            </div>
+            <div class="dim-row">
+              <div class="name">Go implementation<span class="wt">weight 25%</span></div>
+              <div class="bar"><span class="fill violet" style="width:88%;"></span><span class="tick" style="left:75%;"></span></div>
+              <div class="score">88<span class="of">/100</span></div>
+            </div>
+            <div class="dim-row">
+              <div class="name">Technical leadership<span class="wt">weight 35%</span></div>
+              <div class="bar"><span class="fill" style="width:92%;"></span><span class="tick" style="left:75%;"></span></div>
+              <div class="score">92<span class="of">/100</span></div>
+            </div>
+            <div style="font-family:var(--hand); font-size:13px; color:var(--ink-faint); margin-top:6px;">⎯ tick = bar threshold (75)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ranking -->
+      <div class="card tinted-magenta">
+        <div class="card-title">Rank in this requisition <span class="badge">REQ-2148</span></div>
+        <div class="card-sub">Among <b>47 applicants</b>, <b>12 active</b> in pipeline</div>
+        <div style="display:flex; align-items:center; gap:14px; margin: 6px 0 12px;">
+          <div class="rank-badge"><span class="num">#1</span><span class="of">of 47</span></div>
+          <div>
+            <div style="font-family:var(--hand); font-size:18px; font-weight:700;">98<span style="color:var(--ink-soft); font-weight:400; font-size:14px;">th percentile</span></div>
+            <div class="muted" style="font-size:12px;">Δ +6 since technical screen</div>
+          </div>
+        </div>
+        <div class="hist" aria-label="fit score distribution across 47 applicants">
+          <div class="bar" style="height:18%"></div>
+          <div class="bar" style="height:28%"></div>
+          <div class="bar" style="height:48%"></div>
+          <div class="bar" style="height:64%"></div>
+          <div class="bar" style="height:78%"></div>
+          <div class="bar" style="height:62%"></div>
+          <div class="bar" style="height:42%"></div>
+          <div class="bar" style="height:36%"></div>
+          <div class="bar" style="height:22%"></div>
+          <div class="bar you" style="height:96%"></div>
+        </div>
+        <div class="hist-x"><span>30</span><span>50</span><span>70</span><span>94</span></div>
+        <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="pill">2nd: Diego Park · 86</span>
+          <span class="pill">3rd: Sara Ito · 81</span>
+          <a class="pill ghost" href="#">see full leaderboard →</a>
+        </div>
+      </div>
+
+      <!-- Pipeline / Application timeline -->
+      <div class="card">
+        <div class="card-title">This application's timeline</div>
+        <div class="card-sub">Within REQ-2148 · 17 days elapsed of 21-day SLA</div>
+        <div class="vtl" style="margin-top:6px;">
+          <div class="vtl-node done">
+            <div class="vtl-when">May 2 · day 0</div>
+            <h5 class="vtl-title">Sourced (internal)</h5>
+            <div class="vtl-body">Tagged by talent-graph as cross-team match · 92 affinity</div>
+          </div>
+          <div class="vtl-node done">
+            <div class="vtl-when">May 4 · day 2</div>
+            <h5 class="vtl-title">Recruiter screen</h5>
+            <div class="vtl-body">N. Karim · 30 min · <b>Recommend</b> · comp confirmed</div>
+          </div>
+          <div class="vtl-node done">
+            <div class="vtl-when">May 8 · day 6</div>
+            <h5 class="vtl-title">Technical screen</h5>
+            <div class="vtl-body">Sara Mansour · 75 min · <b>Strong recommend</b></div>
+          </div>
+          <div class="vtl-node active">
+            <div class="vtl-when">May 12 · day 10 — current</div>
+            <h5 class="vtl-title">HM screen → awaiting feedback</h5>
+            <div class="vtl-body">Ahmad Khoury (HM, Platform TA) · feedback overdue by 2 days</div>
+            <div class="vtl-actions"><button class="btn" style="font-size:13px;padding:4px 10px;">Nudge HM</button></div>
+          </div>
+          <div class="vtl-node future">
+            <div class="vtl-when">est. May 22</div>
+            <h5 class="vtl-title">Panel (4 rounds)</h5>
+            <div class="vtl-body muted">Schedule after HM confirms</div>
+          </div>
+          <div class="vtl-node future">
+            <div class="vtl-when">est. May 27</div>
+            <h5 class="vtl-title">References + Offer</h5>
+            <div class="vtl-body muted">Internal-transfer template ready</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interview & scorecard section -->
+    <div class="section-h">Interviews & scorecards <span class="hint">2 completed · 1 scheduled · 1 not started</span><span class="h-line"></span><span class="anno">click any to expand video ↘</span></div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <div style="font-family:var(--hand); font-size:21px; font-weight:700;">Technical screen</div>
+            <div class="muted" style="font-size:13px;">Sara Mansour · May 8 · 75 min</div>
+          </div>
+          <span class="pill good">Strong recommend</span>
+        </div>
+        <div style="display:grid; grid-template-columns: 200px 1fr; gap:14px; margin-top:12px;">
+          <div class="video-frame" style="aspect-ratio: 4/3; border-radius:6px;">
+            <div class="play">▶</div>
+            <div class="vf-time">1:14:22</div>
+            <div class="vf-rec"><span class="dot"></span> REC</div>
+          </div>
+          <div>
+            <div style="font-family:var(--body); font-size:13.5px; margin-bottom:8px;">"Sharp on service-boundary tradeoffs. Walked through the talent-graph rewrite end-to-end, owned both upsides and the post-rollout latency regression. Comfortable mentoring at the L4/L5 boundary."</div>
+            <div class="row" style="gap:6px;">
+              <span class="pill">Systems 95</span>
+              <span class="pill violet">Go 88</span>
+              <span class="pill">Leadership 92</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <div style="font-family:var(--hand); font-size:21px; font-weight:700;">Recruiter screen</div>
+            <div class="muted" style="font-size:13px;">N. Karim · May 12 · 30 min</div>
+          </div>
+          <span class="pill violet">Recommend</span>
+        </div>
+        <div style="display:grid; grid-template-columns: 200px 1fr; gap:14px; margin-top:12px;">
+          <div class="video-frame" style="aspect-ratio: 4/3; border-radius:6px;">
+            <div class="play">▶</div>
+            <div class="vf-time">28:41</div>
+          </div>
+          <div>
+            <div style="font-family:var(--body); font-size:13.5px; margin-bottom:8px;">"Strong motivation, internal mobility intent confirmed. Comp expectations align with the band. Open to lead-IC track within 12 months."</div>
+            <div class="row" style="gap:6px;">
+              <span class="pill">Communication 88</span>
+              <span class="pill">Ownership 92</span>
+              <span class="pill">Motivation 95</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card dashed" style="grid-column: 1 / -1;">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <div style="font-family:var(--hand); font-size:21px; font-weight:700;">HM screen — overdue</div>
+            <div class="muted" style="font-size:13px;">Ahmad Khoury · scheduled May 12 · feedback due May 17</div>
+          </div>
+          <span class="pill warn">⚠ awaiting scorecard</span>
+        </div>
+        <div class="row" style="margin-top:8px; gap:8px;">
+          <button class="btn">⌥ Open scorecard template</button>
+          <button class="btn">📣 Send reminder</button>
+          <button class="btn ghost">Reassign HM round</button>
+        </div>
+      </div>
+
+      <div class="card dashed">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <div style="font-family:var(--hand); font-size:21px; font-weight:700;">Panel · Systems deep-dive</div>
+            <div class="muted" style="font-size:13px;">Not started · est. May 22</div>
+          </div>
+          <span class="pill ghost">scheduled</span>
+        </div>
+      </div>
+      <div class="card dashed">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <div style="font-family:var(--hand); font-size:21px; font-weight:700;">Panel · Cross-team collaboration</div>
+            <div class="muted" style="font-size:13px;">Not started · est. May 22</div>
+          </div>
+          <span class="pill ghost">scheduled</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity timeline strip -->
+    <div class="section-h">Activity in this requisition <span class="hint">11 events · last 17 days</span><span class="h-line"></span></div>
+    <div class="card">
+      <div style="display:grid; grid-template-columns: repeat(11, 1fr); gap: 4px;">
+        <!-- 11 mini event tiles -->
+        <div style="border:1px solid var(--ink-faint); padding:6px 6px; border-radius:6px; background:var(--paper);">
+          <div class="kicker">may 2</div><div style="font-family:var(--hand); font-size:15px;">sourced</div>
+        </div>
+        <div style="border:1px solid var(--ink-faint); padding:6px; border-radius:6px;"><div class="kicker">may 3</div><div style="font-family:var(--hand); font-size:15px;">outreach</div></div>
+        <div style="border:1px solid var(--ink-faint); padding:6px; border-radius:6px;"><div class="kicker">may 4</div><div style="font-family:var(--hand); font-size:15px;">app submitted</div></div>
+        <div style="border:1.5px solid var(--magenta); padding:6px; border-radius:6px; background:rgba(236,19,123,0.06);"><div class="kicker">may 4</div><div style="font-family:var(--hand); font-size:15px;">recruiter screen</div></div>
+        <div style="border:1px solid var(--ink-faint); padding:6px; border-radius:6px;"><div class="kicker">may 5</div><div style="font-family:var(--hand); font-size:15px;">refs requested</div></div>
+        <div style="border:1px solid var(--ink-faint); padding:6px; border-radius:6px;"><div class="kicker">may 6</div><div style="font-family:var(--hand); font-size:15px;">→ screen</div></div>
+        <div style="border:1.5px solid var(--magenta); padding:6px; border-radius:6px; background:rgba(236,19,123,0.06);"><div class="kicker">may 8</div><div style="font-family:var(--hand); font-size:15px;">tech screen</div></div>
+        <div style="border:1px solid var(--ink-faint); padding:6px; border-radius:6px;"><div class="kicker">may 9</div><div style="font-family:var(--hand); font-size:15px;">HM note</div></div>
+        <div style="border:1px solid var(--ink-faint); padding:6px; border-radius:6px;"><div class="kicker">may 10</div><div style="font-family:var(--hand); font-size:15px;">refs in review</div></div>
+        <div style="border:1.5px solid var(--yellow); padding:6px; border-radius:6px; background:rgba(252,214,21,0.15);"><div class="kicker">may 12</div><div style="font-family:var(--hand); font-size:15px;">HM screen</div></div>
+        <div style="border:1.5px dashed var(--magenta); padding:6px; border-radius:6px;"><div class="kicker">may 19</div><div style="font-family:var(--hand); font-size:15px; color:var(--magenta);">⏱ awaiting</div></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-hint">↑ Direction 01 · one big page that argues for a verdict</div>
+</section>
+
+
+<!-- ===================================================================== -->
+<!-- DIRECTION 2 — JOURNEY                                                 -->
+<!-- ===================================================================== -->
+<section class="direction" id="d2" data-screen-label="02 Journey">
+  <div class="direction-header">
+    <span class="num">02</span>
+    <div>
+      <h2>The Journey — left-rail story</h2>
+      <div class="desc">A sticky vertical journey of Maya through this requisition on the left. Right column is the expanded narrative — every node is a chapter. Best when you want chronology to dominate.</div>
+    </div>
+    <span class="tag">narrative ↗</span>
+  </div>
+
+  <div class="page">
+    <div class="breadcrumb">
+      <span>Reqs</span><span class="arrow">›</span><span class="req-pill">REQ-2148</span>
+      <span>Senior Backend Engineer</span><span class="arrow">›</span><b>Maya Rodriguez</b>
+    </div>
+
+    <div class="cand-head">
+      <div class="avatar">MR</div>
+      <div>
+        <h1 class="cand-name">Maya Rodriguez</h1>
+        <div class="cand-sub">Internal · <span class="marker">day 17</span> · "Senior backend engineer building scalable talent platforms"</div>
+      </div>
+      <div class="overall" style="flex-direction:row; gap:14px; align-items:center;">
+        <div class="ring-wrap" style="width:84px; height:84px;">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#eee2c4" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--magenta)" stroke-width="9" stroke-linecap="round" stroke-dasharray="248 264"/></svg>
+          <div class="ring-num"><b style="font-size:32px;">94</b></div>
+        </div>
+        <div>
+          <div class="rank-badge"><span class="num" style="font-size:30px;">#1</span><span class="of">/47</span></div>
+          <div class="muted" style="font-size:12px;">in REQ-2148</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-tabs">
+      <button class="phase-tab done"><span class="step">✓</span> Source</button>
+      <button class="phase-tab active"><span class="step">1</span> Evaluate</button>
+      <button class="phase-tab"><span class="step">2</span> Decide</button>
+      <button class="phase-tab"><span class="step">3</span> Close</button>
+    </div>
+
+    <div class="sub-tabs">
+      <button class="sub-tab active">Journey</button>
+      <button class="sub-tab">Scores</button>
+      <button class="sub-tab">Résumé</button>
+      <button class="sub-tab">Files</button>
+      <button class="sub-tab">Comms</button>
+    </div>
+
+    <!-- Verdict ribbon -->
+    <div class="card tinted-violet" style="margin-bottom:18px;">
+      <div class="row" style="justify-content:space-between; flex-wrap:nowrap; gap:18px;">
+        <div>
+          <div class="kicker">ai chapter summary</div>
+          <div style="font-family:var(--hand); font-size:26px; font-weight:700; line-height:1.1;">"<span class="scribble">Strongest applicant in this req</span> — currently stuck on HM feedback. Unblock and panel."</div>
+        </div>
+        <div class="row" style="gap:8px; flex-shrink:0;">
+          <button class="btn primary big">→ Advance</button>
+          <button class="btn big">⏸ Hold</button>
+          <button class="btn ghost big">✗ Pass</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="journey">
+      <!-- Sticky left journey rail -->
+      <aside class="journey-rail card" style="padding: 14px;">
+        <div class="card-title" style="margin-bottom:0;">Journey</div>
+        <div class="card-sub">9 chapters · click to jump</div>
+        <div class="vtl" style="margin-top:6px;">
+          <div class="vtl-node done"><a href="#ch1" style="text-decoration:none;color:inherit;"><div class="vtl-when">May 2</div><h5 class="vtl-title">1 · Sourced</h5></a></div>
+          <div class="vtl-node done"><a href="#ch2" style="text-decoration:none;color:inherit;"><div class="vtl-when">May 3</div><h5 class="vtl-title">2 · Outreach</h5></a></div>
+          <div class="vtl-node done"><a href="#ch3" style="text-decoration:none;color:inherit;"><div class="vtl-when">May 4</div><h5 class="vtl-title">3 · Application</h5></a></div>
+          <div class="vtl-node done"><a href="#ch4" style="text-decoration:none;color:inherit;"><div class="vtl-when">May 4</div><h5 class="vtl-title">4 · Recruiter screen</h5></a></div>
+          <div class="vtl-node done"><a href="#ch5" style="text-decoration:none;color:inherit;"><div class="vtl-when">May 8</div><h5 class="vtl-title">5 · Technical screen</h5></a></div>
+          <div class="vtl-node active"><a href="#ch6" style="text-decoration:none;color:inherit;"><div class="vtl-when">May 12 · now</div><h5 class="vtl-title">6 · HM screen ⏱</h5></a></div>
+          <div class="vtl-node future"><div class="vtl-when">May 22</div><h5 class="vtl-title">7 · Panel</h5></div>
+          <div class="vtl-node future"><div class="vtl-when">May 27</div><h5 class="vtl-title">8 · Reference</h5></div>
+          <div class="vtl-node future"><div class="vtl-when">May 29</div><h5 class="vtl-title">9 · Offer & close</h5></div>
+        </div>
+      </aside>
+
+      <!-- Right narrative -->
+      <div class="space-y-lg">
+
+        <div class="card" id="ch3">
+          <div class="card-title">Chapter 3 — Application <span class="badge">May 4</span></div>
+          <div class="card-sub">Maya submitted through internal mobility</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+            <div>
+              <div class="kicker">why this req</div>
+              <div class="ai-quote" style="margin-top:4px;">
+                "I want to keep working on the talent graph but at a deeper systems level. The Senior Backend role explicitly owns service-boundary calls I've been making informally for the last 9 months."
+                <span class="src">— from internal-mobility form, Q3</span>
+              </div>
+            </div>
+            <div>
+              <div class="kicker">submitted</div>
+              <ul style="margin:4px 0; padding-left:18px; font-family:var(--body); font-size:14px;">
+                <li>Résumé v3 (updated May 4)</li>
+                <li>Internal mobility form</li>
+                <li>Sample of platform-rewrite RFC</li>
+                <li>Manager pre-clearance from M. Hassan</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="ch4">
+          <div class="card-title">Chapter 4 — Recruiter screen <span class="badge good">Recommend</span></div>
+          <div class="card-sub">N. Karim · 30 min · May 4 — 6:00pm</div>
+          <div style="display:grid; grid-template-columns: 240px 1fr; gap:16px;">
+            <div class="video-frame" style="aspect-ratio: 4/3;">
+              <div class="play">▶</div>
+              <div class="vf-name">N. Karim ↔ Maya</div>
+              <div class="vf-time">28:41</div>
+            </div>
+            <div>
+              <div class="ai-quote">"Strong motivation, internal-mobility intent confirmed. Comp expectations align with the band."<span class="src">— AI summary, recruiter scorecard</span></div>
+              <div class="row" style="margin-top:10px; gap:6px;">
+                <span class="pill">Communication <b style="margin-left:4px;">88</b></span>
+                <span class="pill">Ownership <b style="margin-left:4px;">92</b></span>
+                <span class="pill">Motivation <b style="margin-left:4px;">95</b></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="ch5">
+          <div class="card-title">Chapter 5 — Technical screen <span class="badge good">Strong recommend</span></div>
+          <div class="card-sub">Sara Mansour · 75 min · May 8</div>
+          <div style="display:grid; grid-template-columns: 240px 1fr; gap:16px;">
+            <div class="video-frame" style="aspect-ratio: 4/3;">
+              <div class="play">▶</div>
+              <div class="vf-name">Sara M. ↔ Maya</div>
+              <div class="vf-time">1:14:22</div>
+            </div>
+            <div>
+              <div class="ai-quote">"Walked through the talent-graph rewrite end-to-end, owned both upsides and the post-rollout latency regression. Comfortable mentoring at the L4/L5 boundary."<span class="src">— AI summary, technical scorecard</span></div>
+              <div class="row" style="margin-top:10px; gap:6px;">
+                <span class="pill">Systems 95</span>
+                <span class="pill violet">Go 88</span>
+                <span class="pill">Leadership 92</span>
+              </div>
+              <div style="font-family:var(--hand); font-size:14px; color:var(--ink-soft); margin-top:8px;">→ this is the moment her score jumped from 79 → 94</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card tinted-yellow" id="ch6">
+          <div class="card-title">Chapter 6 — HM screen <span class="badge warn">⏱ overdue</span></div>
+          <div class="card-sub">Ahmad Khoury (Hiring Manager, Platform TA) · feedback due May 17 · 2 days late</div>
+          <div style="display:grid; grid-template-columns: 1fr 240px; gap:14px;">
+            <div>
+              <p style="margin:0 0 8px; font-family:var(--body); font-size:14px;">HM session happened on May 12. Scorecard not submitted. Without it the panel can't be scheduled and Maya's pipeline is blocked here.</p>
+              <div class="row" style="gap:8px;">
+                <button class="btn primary">📣 Nudge Ahmad</button>
+                <button class="btn">📞 Schedule sync</button>
+                <button class="btn ghost">↷ Reassign HM round</button>
+              </div>
+              <div class="sticky violet" style="margin-top:12px;">
+                <b>Ahmad's parked note · May 9</b>
+                "Sharp on systems design. Want to dig into staff-level ambiguity in the panel round."
+              </div>
+            </div>
+            <div class="scorecard">
+              <div class="sc-head"><h5>HM scorecard</h5><span class="pill ghost">draft</span></div>
+              <div class="sc-grid">
+                <div class="sc-item"><span>Systems judgment</span><b>—</b></div>
+                <div class="sc-item"><span>Leadership signal</span><b>—</b></div>
+                <div class="sc-item"><span>Cross-team trust</span><b>—</b></div>
+                <div class="sc-item"><span>Recommendation</span><b>—</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card dashed" id="ch7">
+          <div class="card-title">Chapter 7 — Panel (4 rounds) <span class="badge">est. May 22</span></div>
+          <div class="card-sub">Pre-assembled. Will auto-create on HM confirm.</div>
+          <div class="grid cols-2" style="gap:8px;">
+            <div class="pill ghost" style="padding:8px 12px; justify-content:space-between; display:flex;">Systems deep-dive · Tom L. · 90m</div>
+            <div class="pill ghost" style="padding:8px 12px; justify-content:space-between; display:flex;">Cross-team collab · Priya N. · 60m</div>
+            <div class="pill ghost" style="padding:8px 12px; justify-content:space-between; display:flex;">Coding · Diego P. · 75m</div>
+            <div class="pill ghost" style="padding:8px 12px; justify-content:space-between; display:flex;">Values & vision · Ahmad K. · 45m</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-hint">↑ Direction 02 · "show me the whole story, chronologically"</div>
+</section>
+
+
+<!-- ===================================================================== -->
+<!-- DIRECTION 3 — BENCHMARK SPLIT                                         -->
+<!-- ===================================================================== -->
+<section class="direction" id="d3" data-screen-label="03 Benchmark split">
+  <div class="direction-header">
+    <span class="num">03</span>
+    <div>
+      <h2>Benchmark split — Maya vs. historical hires</h2>
+      <div class="desc">Every section is a side-by-side: this candidate on the left, the average of our 8 last successful hires for this role on the right. Designed for HMs who want a calibration anchor.</div>
+    </div>
+    <span class="tag">calibration ↗</span>
+  </div>
+
+  <div class="page">
+    <div class="breadcrumb">
+      <span>Reqs</span><span class="arrow">›</span><span class="req-pill">REQ-2148</span><span class="arrow">›</span><b>Maya Rodriguez</b>
+      <span style="margin-left:auto;" class="kicker">Comparing against <b style="color:var(--ink);">8 historical hires</b> for Senior Backend Engineer · last 24 months</span>
+    </div>
+
+    <div class="cand-head">
+      <div class="avatar">MR</div>
+      <div>
+        <h1 class="cand-name">Maya Rodriguez</h1>
+        <div class="cand-sub">vs. the average <span class="marker">Senior Backend Engineer</span> we've hired</div>
+      </div>
+      <div class="row" style="gap:8px;">
+        <span class="pill good">Maya 94</span>
+        <span class="pill">Baseline 81</span>
+        <span class="pill violet">Δ +13</span>
+      </div>
+    </div>
+
+    <div class="phase-tabs">
+      <button class="phase-tab done"><span class="step">✓</span> Source</button>
+      <button class="phase-tab active"><span class="step">1</span> Evaluate</button>
+      <button class="phase-tab"><span class="step">2</span> Decide</button>
+      <button class="phase-tab"><span class="step">3</span> Close</button>
+    </div>
+
+    <div class="sub-tabs">
+      <button class="sub-tab active">Benchmark</button>
+      <button class="sub-tab">Snapshot</button>
+      <button class="sub-tab">Scores</button>
+      <button class="sub-tab">Interviews</button>
+      <button class="sub-tab">Résumé</button>
+    </div>
+
+    <!-- AI verdict full width -->
+    <div class="card tinted-violet" style="margin-bottom:14px;">
+      <div class="card-title"><span style="font-family:var(--hand); font-size:28px;">AI calibration verdict</span><span class="badge ai">vs. 8 hires</span></div>
+      <p style="margin:0; font-size:16px;">
+        Maya scores <b>above every historical hire</b> on Systems design and Technical leadership.
+        Her Go implementation score (88) sits at the cohort median; this is the only dimension where she's <em>not</em> a positive outlier.
+        Pipeline pace is also <b>faster than typical</b> (day 17 vs. 24-day median to panel).
+        <span class="scribble">She is in the strongest 1 of 8 we've hired into this role.</span>
+      </p>
+    </div>
+
+    <!-- Splits stack -->
+    <div class="space-y-lg">
+
+      <!-- Overall + scores split -->
+      <div class="split-2">
+        <div class="me-side">
+          <div class="head-row">
+            <h5>Maya Rodriguez <span class="me-tag">YOU</span></h5>
+            <span class="pill good">overall 94</span>
+          </div>
+          <div class="dim-row"><div class="name">Systems design</div><div class="bar"><span class="fill" style="width:95%;"></span></div><div class="score">95</div></div>
+          <div class="dim-row"><div class="name">Go implementation</div><div class="bar"><span class="fill violet" style="width:88%;"></span></div><div class="score">88</div></div>
+          <div class="dim-row"><div class="name">Technical leadership</div><div class="bar"><span class="fill" style="width:92%;"></span></div><div class="score">92</div></div>
+        </div>
+        <div class="vs-side">
+          <div class="head-row">
+            <h5>Hired baseline <span class="pill" style="margin-left:4px;">avg of 8</span></h5>
+            <span class="pill">overall 81</span>
+          </div>
+          <div class="dim-row"><div class="name">Systems design</div><div class="bar"><span class="fill faint" style="width:79%;"></span></div><div class="score muted">79</div></div>
+          <div class="dim-row"><div class="name">Go implementation</div><div class="bar"><span class="fill faint" style="width:84%;"></span></div><div class="score muted">84</div></div>
+          <div class="dim-row"><div class="name">Technical leadership</div><div class="bar"><span class="fill faint" style="width:80%;"></span></div><div class="score muted">80</div></div>
+        </div>
+      </div>
+
+      <!-- Experience -->
+      <div class="split-2">
+        <div class="me-side">
+          <h5>Experience profile <span class="me-tag">YOU</span></h5>
+          <div class="row" style="gap:6px; margin-bottom:6px;">
+            <span class="pill">8 yrs total</span>
+            <span class="pill">3 yrs Go</span>
+            <span class="pill">internal · 3.2 yrs at Pro.me</span>
+          </div>
+          <div style="font-family:var(--body); font-size:13.5px;">Stripe → Booking.com → Professional.me · platform-rewrite owner, on-call lead, 3 L4 promotions mentored</div>
+        </div>
+        <div class="vs-side">
+          <h5>Hired baseline</h5>
+          <div class="row" style="gap:6px; margin-bottom:6px;">
+            <span class="pill">avg 7.4 yrs total</span>
+            <span class="pill">avg 2.6 yrs Go</span>
+            <span class="pill">5 of 8 external · 3 internal</span>
+          </div>
+          <div style="font-family:var(--body); font-size:13.5px;">Typical pattern: 2 prior senior-IC roles · 1 large-scale rewrite or migration on record · 1+ on-call rotation</div>
+        </div>
+      </div>
+
+      <!-- Pipeline pace -->
+      <div class="split-2">
+        <div class="me-side">
+          <h5>Pipeline pace <span class="me-tag">YOU</span></h5>
+          <div class="htl">
+            <div class="seg done"></div>
+            <div class="seg done"></div>
+            <div class="seg done"></div>
+            <div class="seg cur"></div>
+            <div class="seg"></div>
+            <div class="seg"></div>
+          </div>
+          <div class="htl"><div class="label-row"><span>src</span><span>screen</span><span>tech</span><span class="cur">HM</span><span>panel</span><span>offer</span></div></div>
+          <div style="font-family:var(--hand); font-size:18px; margin-top:6px;">17 <span class="muted" style="font-size:14px;">days elapsed</span></div>
+        </div>
+        <div class="vs-side">
+          <h5>Hired baseline</h5>
+          <div class="htl">
+            <div class="seg done"></div>
+            <div class="seg done"></div>
+            <div class="seg done"></div>
+            <div class="seg done"></div>
+            <div class="seg done"></div>
+            <div class="seg done"></div>
+          </div>
+          <div class="htl"><div class="label-row"><span>src</span><span>screen</span><span>tech</span><span>HM</span><span>panel</span><span>offer</span></div></div>
+          <div style="font-family:var(--hand); font-size:18px; margin-top:6px;">31 <span class="muted" style="font-size:14px;">days median to offer</span> · Maya is <b style="color:var(--magenta);">7 days ahead</b></div>
+        </div>
+      </div>
+
+      <!-- Interview scorecards table -->
+      <div class="card">
+        <div class="card-title">Interview scorecards · cohort comparison</div>
+        <div class="card-sub">How Maya's scores stack up against the same interviewers' historical hire panels</div>
+        <table class="cmp">
+          <thead>
+            <tr><th>Round</th><th>Interviewer</th><th>Maya</th><th>Hired baseline</th><th>Δ</th><th>Verdict</th></tr>
+          </thead>
+          <tbody>
+            <tr class="you">
+              <td>Recruiter screen</td><td>N. Karim</td>
+              <td class="score-cell">92</td><td>83</td><td><b style="color:var(--green);">+9</b></td>
+              <td><span class="pill violet">Recommend</span></td>
+            </tr>
+            <tr class="you">
+              <td>Technical screen</td><td>Sara Mansour</td>
+              <td class="score-cell">95</td><td>82</td><td><b style="color:var(--green);">+13</b></td>
+              <td><span class="pill good">Strong rec</span></td>
+            </tr>
+            <tr>
+              <td>HM screen</td><td>Ahmad Khoury</td>
+              <td class="score-cell muted">—</td><td>78</td><td><span class="muted">⏱</span></td>
+              <td><span class="pill warn">pending</span></td>
+            </tr>
+            <tr>
+              <td>Panel · Systems</td><td>Tom L.</td>
+              <td class="score-cell muted">—</td><td>80</td><td>—</td>
+              <td><span class="pill ghost">future</span></td>
+            </tr>
+            <tr>
+              <td>Panel · Coding</td><td>Diego P.</td>
+              <td class="score-cell muted">—</td><td>85</td><td>—</td>
+              <td><span class="pill ghost">future</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Cohort radar -->
+      <div class="grid cols-2">
+        <div class="card">
+          <div class="card-title">Where Maya sits in the cohort</div>
+          <div class="card-sub">Each dot = a hired Senior Backend Engineer · Maya as star</div>
+          <svg viewBox="0 0 360 200" style="width:100%; height:200px;">
+            <line x1="20" y1="180" x2="340" y2="180" stroke="var(--ink)" stroke-width="1.5"/>
+            <line x1="20" y1="20" x2="20" y2="180" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="180" y="198" text-anchor="middle" font-family="Patrick Hand" font-size="11">Tenure in pipeline (days) →</text>
+            <text x="14" y="100" text-anchor="middle" font-family="Patrick Hand" font-size="11" transform="rotate(-90 14 100)">Overall fit →</text>
+            <!-- Historical hires (dots) -->
+            <circle cx="60" cy="120" r="6" fill="var(--ink-faint)" opacity="0.6"/>
+            <circle cx="110" cy="100" r="6" fill="var(--ink-faint)" opacity="0.6"/>
+            <circle cx="160" cy="80" r="6" fill="var(--ink-faint)" opacity="0.6"/>
+            <circle cx="200" cy="110" r="6" fill="var(--ink-faint)" opacity="0.6"/>
+            <circle cx="230" cy="90" r="6" fill="var(--ink-faint)" opacity="0.6"/>
+            <circle cx="270" cy="105" r="6" fill="var(--ink-faint)" opacity="0.6"/>
+            <circle cx="300" cy="85" r="6" fill="var(--ink-faint)" opacity="0.6"/>
+            <circle cx="135" cy="115" r="6" fill="var(--ink-faint)" opacity="0.6"/>
+            <!-- Maya: gold star at day 17, score 94 — pos x=110, y=40 -->
+            <polygon points="110,30 117,48 136,48 121,60 127,78 110,68 93,78 99,60 84,48 103,48" fill="var(--magenta)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="148" y="48" font-family="Caveat" font-size="22" font-weight="700" fill="var(--magenta)">← Maya, day 17, 94</text>
+            <text x="60" y="150" font-family="Patrick Hand" font-size="11" fill="var(--ink-soft)">avg hired ~ day 31, score 81</text>
+          </svg>
+        </div>
+
+        <div class="card tinted-yellow">
+          <div class="card-title">Calibration risks</div>
+          <ul style="margin:0; padding-left:18px; font-family:var(--body); font-size:14px; line-height:1.6;">
+            <li>Maya hasn't yet faced the panel — historically the panel <em>lowers</em> overall fit by an average of <b>4 points</b> in this cohort.</li>
+            <li>Her Go implementation score is the only one near the cohort mean — worth a focused panel question.</li>
+            <li>3 of 8 hired baseline candidates received a "Hold" at HM stage and still went on to be hired. Don't over-read the overdue HM signal.</li>
+            <li>Historical median offer-accept rate for internal candidates at this score band: <b>91%</b>.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- sticky decision bar -->
+    <div class="card tinted-magenta" style="margin-top:18px; position:sticky; bottom: 14px;">
+      <div class="row" style="justify-content:space-between; gap:14px;">
+        <div>
+          <div class="kicker">decide based on the benchmark</div>
+          <div style="font-family:var(--hand); font-size:22px; font-weight:700;">Maya is a strong-positive outlier vs. the people we've hired. <span class="scribble">Recommend advancing.</span></div>
+        </div>
+        <div class="row" style="gap:8px;">
+          <button class="btn primary big">→ Advance to Panel</button>
+          <button class="btn big">⏸ Hold</button>
+          <button class="btn ghost big">✗ Pass</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-hint">↑ Direction 03 · "calibrate me against people we've already hired"</div>
+</section>
+
+
+<!-- ===================================================================== -->
+<!-- DIRECTION 4 — EVIDENCE CINEMA                                         -->
+<!-- ===================================================================== -->
+<section class="direction" id="d4" data-screen-label="04 Evidence cinema">
+  <div class="direction-header">
+    <span class="num">04</span>
+    <div>
+      <h2>Evidence cinema — video-led</h2>
+      <div class="desc">Interview footage is the hero. AI extracts chapters, synced scores, and quoted evidence. Best for panel debriefs and HM calibration sessions where the recording is the source of truth.</div>
+    </div>
+    <span class="tag">video-first ↗</span>
+  </div>
+
+  <div class="page">
+    <div class="breadcrumb">
+      <span>Reqs</span><span class="arrow">›</span><span class="req-pill">REQ-2148</span><span class="arrow">›</span><b>Maya Rodriguez</b>
+    </div>
+
+    <div class="cand-head">
+      <div class="avatar">MR</div>
+      <div>
+        <h1 class="cand-name">Maya Rodriguez</h1>
+        <div class="cand-sub">Watching · <span class="marker">Technical screen with Sara Mansour</span> · 75 min</div>
+      </div>
+      <div class="row" style="gap:8px;">
+        <span class="pill good">Strong rec</span>
+        <span class="pill">2 of 4 sessions reviewed</span>
+      </div>
+    </div>
+
+    <div class="phase-tabs">
+      <button class="phase-tab done"><span class="step">✓</span> Source</button>
+      <button class="phase-tab active"><span class="step">1</span> Evaluate</button>
+      <button class="phase-tab"><span class="step">2</span> Decide</button>
+      <button class="phase-tab"><span class="step">3</span> Close</button>
+    </div>
+
+    <div class="sub-tabs">
+      <button class="sub-tab">Snapshot</button>
+      <button class="sub-tab">Scores</button>
+      <button class="sub-tab active">Interviews <span class="count">2/4</span></button>
+      <button class="sub-tab">Résumé</button>
+      <button class="sub-tab">Files</button>
+    </div>
+
+    <!-- Sessions strip -->
+    <div class="row" style="gap:8px; margin-bottom:14px; overflow:auto;">
+      <button class="pill violet" style="padding:8px 14px;"><b>Recruiter screen</b> · 28m · 92</button>
+      <button class="pill good" style="padding:8px 14px; outline:2px solid var(--magenta); outline-offset:1px;"><b>Technical screen</b> · 1h14m · 95 ●</button>
+      <button class="pill ghost" style="padding:8px 14px;">HM screen · ⏱ pending</button>
+      <button class="pill ghost" style="padding:8px 14px;">Panel · Systems · scheduled</button>
+      <button class="pill ghost" style="padding:8px 14px;">Panel · Coding · scheduled</button>
+      <button class="pill ghost" style="padding:8px 14px;">Panel · Collab · scheduled</button>
+      <button class="pill ghost" style="padding:8px 14px;">Panel · Values · scheduled</button>
+    </div>
+
+    <!-- Main 3-column: video / chapters / evidence -->
+    <div style="display:grid; grid-template-columns: minmax(0,1.5fr) 280px; gap:18px;">
+
+      <div>
+        <!-- Video player -->
+        <div class="video-frame" style="aspect-ratio: 16/9;">
+          <div class="play">▶</div>
+          <div class="vf-rec"><span class="dot"></span> REC · LIVE-TRANSCRIBED</div>
+          <div class="vf-name">Sara Mansour ↔ Maya Rodriguez · Technical screen</div>
+          <div class="vf-time">42:18 / 1:14:22</div>
+        </div>
+        <!-- Scrubber w/ chapter markers -->
+        <div style="position:relative; height: 28px; background: var(--paper-2); border: 1.5px solid var(--ink); border-radius: 8px; margin-top:8px; overflow:hidden;">
+          <div style="position:absolute; top:0; bottom:0; left:0; width:56%; background: rgba(236,19,123,0.25);"></div>
+          <div style="position:absolute; top:-2px; bottom:-2px; left:56%; width:3px; background: var(--magenta);"></div>
+          <!-- chapter ticks -->
+          <div style="position:absolute; top:0; bottom:0; left:6%; width:2px; background: var(--ink);"></div>
+          <div style="position:absolute; top:0; bottom:0; left:22%; width:2px; background: var(--ink);"></div>
+          <div style="position:absolute; top:0; bottom:0; left:38%; width:2px; background: var(--ink);"></div>
+          <div style="position:absolute; top:0; bottom:0; left:62%; width:2px; background: var(--ink);"></div>
+          <div style="position:absolute; top:0; bottom:0; left:80%; width:2px; background: var(--ink);"></div>
+          <div style="position:absolute; left:6px; right:6px; top:5px; font-family:var(--hand); font-size:13px; color:var(--ink); display:flex; justify-content:space-between;">
+            <span>0:00</span><span>15:00</span><span>30:00</span><span>45:00</span><span>1:00:00</span><span>1:14</span>
+          </div>
+        </div>
+
+        <!-- AI evidence pulled from this transcript -->
+        <div class="section-h">AI-extracted evidence <span class="hint">click to seek the video</span><span class="h-line"></span></div>
+        <div class="space-y">
+          <div class="ai-quote">
+            "We migrated the issuing pipeline to a cell-based architecture. The blast radius is now scoped to ~5% of merchants per cell, and we have a documented runbook for cell drain — we tested it in the GameStop launch last quarter."
+            <span class="src">▶ 14:22 · evidence for Systems design (+9)</span>
+          </div>
+          <div class="ai-quote">
+            "I'd actually push back on that framing — running everything through Kafka is fine until you need event ordering across partitions. We hit that and we ended up adding a windowing layer that defeats the point. I'd start with a single-partition log + sharding if I were doing it again."
+            <span class="src">▶ 31:48 · evidence for Technical judgment (+7)</span>
+          </div>
+          <div class="ai-quote">
+            "Honestly the L5 thing I'm still growing into is making decisions without owning the implementation. I caught myself last quarter doing both. My manager and I have a 6-month plan for that."
+            <span class="src">▶ 58:04 · self-awareness moment (verbatim asked for in panel rubric)</span>
+          </div>
+          <div class="ai-quote" style="border-color: var(--magenta); background: rgba(236,19,123,0.05);">
+            ⚠ "I've used Flink in a side project but never in production at our scale. I'd want a couple weeks to ramp."
+            <span class="src" style="color:var(--magenta);">▶ 1:02:11 · streaming gap, flag for panel</span>
+          </div>
+        </div>
+
+        <!-- Dim scores rolled from chapters -->
+        <div class="section-h">Dimension scores from this session<span class="h-line"></span></div>
+        <div class="card">
+          <div class="dim-row"><div class="name">Systems design<span class="wt">3 chapters cited</span></div><div class="bar"><span class="fill" style="width:95%;"></span></div><div class="score">95</div></div>
+          <div class="dim-row"><div class="name">Go implementation<span class="wt">2 chapters cited</span></div><div class="bar"><span class="fill violet" style="width:88%;"></span></div><div class="score">88</div></div>
+          <div class="dim-row"><div class="name">Technical leadership<span class="wt">3 chapters cited</span></div><div class="bar"><span class="fill" style="width:92%;"></span></div><div class="score">92</div></div>
+          <div class="dim-row"><div class="name">Streaming systems<span class="wt">1 gap cited ⚠</span></div><div class="bar"><span class="fill yellow" style="width:62%;"></span></div><div class="score">62</div></div>
+        </div>
+      </div>
+
+      <!-- Right column: chapter list with synced scorecard -->
+      <aside class="space-y">
+        <div class="card" style="padding: 10px 8px;">
+          <div class="card-title" style="padding: 0 8px;">Chapters & scores <span class="badge ai">auto</span></div>
+          <div class="chapters">
+            <div class="ch"><span class="ts">0:00</span><div><div class="ti">Warmup & context</div><div class="muted" style="font-size:11px;">Stripe → Pro.me arc</div></div><span class="sc">—</span></div>
+            <div class="ch"><span class="ts">6:40</span><div><div class="ti">Platform rewrite walkthrough</div><div class="muted" style="font-size:11px;">talent-graph p99 480→120ms</div></div><span class="sc">+9</span></div>
+            <div class="ch"><span class="ts">22:10</span><div><div class="ti">Service boundary tradeoffs</div><div class="muted" style="font-size:11px;">cell-based vs. monolith</div></div><span class="sc">+7</span></div>
+            <div class="ch active"><span class="ts">42:00</span><div><div class="ti">Live design exercise</div><div class="muted" style="font-size:11px;">candidate-search v2</div></div><span class="sc">+5</span></div>
+            <div class="ch"><span class="ts">58:00</span><div><div class="ti">Mentorship & self-reflection</div><div class="muted" style="font-size:11px;">L4/L5 ambiguity story</div></div><span class="sc">+6</span></div>
+            <div class="ch"><span class="ts">1:02</span><div><div class="ti">Streaming knowledge probe</div><div class="muted" style="font-size:11px;">Flink, Spark exposure</div></div><span class="sc warn">−4</span></div>
+            <div class="ch"><span class="ts">1:10</span><div><div class="ti">Candidate questions</div><div class="muted" style="font-size:11px;">comp band, ramp expectations</div></div><span class="sc">—</span></div>
+          </div>
+        </div>
+
+        <div class="card tinted-violet">
+          <div class="card-title">Sara's scorecard <span class="badge good">strong rec</span></div>
+          <div style="font-family:var(--body); font-size:13px; margin-bottom:6px;">"Sharp on service-boundary tradeoffs. Comfortable mentoring at L4/L5 boundary."</div>
+          <div class="scorecard" style="border:none; padding:0;">
+            <div class="sc-grid">
+              <div class="sc-item"><span>Systems design</span><b>95</b></div>
+              <div class="sc-item"><span>Go</span><b>88</b></div>
+              <div class="sc-item"><span>Leadership</span><b>92</b></div>
+              <div class="sc-item"><span>Verdict</span><b style="color:var(--green);">Strong rec</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Notes from watching</div>
+          <div class="sticky pink">
+            <b>Ahmad K. · 0:42</b>
+            "The cell-based design answer is exactly what I want to dig into during panel."
+          </div>
+          <div class="sticky violet" style="margin-top:10px;">
+            <b>N. Karim · 1:02</b>
+            "Streaming gap — let's brief Diego before his round."
+          </div>
+          <div class="note-input" style="margin-top:10px;">Add a note at current timestamp (42:18)…</div>
+        </div>
+
+        <div class="card tinted-magenta">
+          <div class="card-title">After watching, decide</div>
+          <div style="display:grid; gap:8px;">
+            <button class="btn primary big">→ Advance to Panel</button>
+            <button class="btn big">⏸ Hold for HM</button>
+            <button class="btn ghost big">✗ Pass</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="footer-hint">↑ Direction 04 · "the interview is the truth — everything else is metadata"</div>
+</section>
+
+
+<!-- ===================================================================== -->
+<!-- Tweaks panel mount + direction switcher                               -->
+<!-- ===================================================================== -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" id="cv-tweaks-panel">
+
+// tweaks-panel.jsx
+// Reusable Tweaks shell + form-control helpers.
+//
+// Owns the host protocol (listens for __activate_edit_mode / __deactivate_edit_mode,
+// posts __edit_mode_available / __edit_mode_set_keys / __edit_mode_dismissed) so
+// individual prototypes don't re-roll it. Ships a consistent set of controls so you
+// don't hand-draw <input type="range">, segmented radios, steppers, etc.
+//
+// Usage (in an HTML file that loads React + Babel):
+//
+//   const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+//     "primaryColor": "#D97757",
+//     "palette": ["#D97757", "#29261b", "#f6f4ef"],
+//     "fontSize": 16,
+//     "density": "regular",
+//     "dark": false
+//   }/*EDITMODE-END*/;
+//
+//   function App() {
+//     const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+//     return (
+//       <div style={{ fontSize: t.fontSize, color: t.primaryColor }}>
+//         Hello
+//         <TweaksPanel>
+//           <TweakSection label="Typography" />
+//           <TweakSlider label="Font size" value={t.fontSize} min={10} max={32} unit="px"
+//                        onChange={(v) => setTweak('fontSize', v)} />
+//           <TweakRadio  label="Density" value={t.density}
+//                        options={['compact', 'regular', 'comfy']}
+//                        onChange={(v) => setTweak('density', v)} />
+//           <TweakSection label="Theme" />
+//           <TweakColor  label="Primary" value={t.primaryColor}
+//                        options={['#D97757', '#2A6FDB', '#1F8A5B', '#7A5AE0']}
+//                        onChange={(v) => setTweak('primaryColor', v)} />
+//           <TweakColor  label="Palette" value={t.palette}
+//                        options={[['#D97757', '#29261b', '#f6f4ef'],
+//                                  ['#475569', '#0f172a', '#f1f5f9']]}
+//                        onChange={(v) => setTweak('palette', v)} />
+//           <TweakToggle label="Dark mode" value={t.dark}
+//                        onChange={(v) => setTweak('dark', v)} />
+//         </TweaksPanel>
+//       </div>
+//     );
+//   }
+//
+// ─────────────────────────────────────────────────────────────────────────────
+
+const __TWEAKS_STYLE = `
+  .twk-panel{position:fixed;right:16px;bottom:16px;z-index:2147483646;width:280px;
+    max-height:calc(100vh - 32px);display:flex;flex-direction:column;
+    transform:scale(var(--dc-inv-zoom,1));transform-origin:bottom right;
+    background:rgba(250,249,247,.78);color:#29261b;
+    -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+    border:.5px solid rgba(255,255,255,.6);border-radius:14px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 40px rgba(0,0,0,.18);
+    font:11.5px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;overflow:hidden}
+  .twk-hd{display:flex;align-items:center;justify-content:space-between;
+    padding:10px 8px 10px 14px;cursor:move;user-select:none}
+  .twk-hd b{font-size:12px;font-weight:600;letter-spacing:.01em}
+  .twk-x{appearance:none;border:0;background:transparent;color:rgba(41,38,27,.55);
+    width:22px;height:22px;border-radius:6px;cursor:default;font-size:13px;line-height:1}
+  .twk-x:hover{background:rgba(0,0,0,.06);color:#29261b}
+  .twk-body{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px;
+    overflow-y:auto;overflow-x:hidden;min-height:0;
+    scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.15) transparent}
+  .twk-body::-webkit-scrollbar{width:8px}
+  .twk-body::-webkit-scrollbar-track{background:transparent;margin:2px}
+  .twk-body::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:4px;
+    border:2px solid transparent;background-clip:content-box}
+  .twk-body::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.25);
+    border:2px solid transparent;background-clip:content-box}
+  .twk-row{display:flex;flex-direction:column;gap:5px}
+  .twk-row-h{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .twk-lbl{display:flex;justify-content:space-between;align-items:baseline;
+    color:rgba(41,38,27,.72)}
+  .twk-lbl>span:first-child{font-weight:500}
+  .twk-val{color:rgba(41,38,27,.5);font-variant-numeric:tabular-nums}
+
+  .twk-sect{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(41,38,27,.45);padding:10px 0 0}
+  .twk-sect:first-child{padding-top:0}
+
+  .twk-field{appearance:none;box-sizing:border-box;width:100%;min-width:0;height:26px;padding:0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;
+    background:rgba(255,255,255,.6);color:inherit;font:inherit;outline:none}
+  .twk-field:focus{border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.85)}
+  select.twk-field{padding-right:22px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='rgba(0,0,0,.5)' d='M0 0h10L5 6z'/></svg>");
+    background-repeat:no-repeat;background-position:right 8px center}
+
+  .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:4px;margin:6px 0;
+    border-radius:999px;background:rgba(0,0,0,.12);outline:none}
+  .twk-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+    width:14px;height:14px;border-radius:50%;background:#fff;
+    border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+  .twk-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
+    background:#fff;border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+
+  .twk-seg{position:relative;display:flex;padding:2px;border-radius:8px;
+    background:rgba(0,0,0,.06);user-select:none}
+  .twk-seg-thumb{position:absolute;top:2px;bottom:2px;border-radius:6px;
+    background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(0,0,0,.12);
+    transition:left .15s cubic-bezier(.3,.7,.4,1),width .15s}
+  .twk-seg.dragging .twk-seg-thumb{transition:none}
+  .twk-seg button{appearance:none;position:relative;z-index:1;flex:1;border:0;
+    background:transparent;color:inherit;font:inherit;font-weight:500;min-height:22px;
+    border-radius:6px;cursor:default;padding:4px 6px;line-height:1.2;
+    overflow-wrap:anywhere}
+
+  .twk-toggle{position:relative;width:32px;height:18px;border:0;border-radius:999px;
+    background:rgba(0,0,0,.15);transition:background .15s;cursor:default;padding:0}
+  .twk-toggle[data-on="1"]{background:#34c759}
+  .twk-toggle i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+  .twk-toggle[data-on="1"] i{transform:translateX(14px)}
+
+  .twk-num{display:flex;align-items:center;box-sizing:border-box;min-width:0;height:26px;padding:0 0 0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;background:rgba(255,255,255,.6)}
+  .twk-num-lbl{font-weight:500;color:rgba(41,38,27,.6);cursor:ew-resize;
+    user-select:none;padding-right:8px}
+  .twk-num input{flex:1;min-width:0;height:100%;border:0;background:transparent;
+    font:inherit;font-variant-numeric:tabular-nums;text-align:right;padding:0 8px 0 0;
+    outline:none;color:inherit;-moz-appearance:textfield}
+  .twk-num input::-webkit-inner-spin-button,.twk-num input::-webkit-outer-spin-button{
+    -webkit-appearance:none;margin:0}
+  .twk-num-unit{padding-right:8px;color:rgba(41,38,27,.45)}
+
+  .twk-btn{appearance:none;height:26px;padding:0 12px;border:0;border-radius:7px;
+    background:rgba(0,0,0,.78);color:#fff;font:inherit;font-weight:500;cursor:default}
+  .twk-btn:hover{background:rgba(0,0,0,.88)}
+  .twk-btn.secondary{background:rgba(0,0,0,.06);color:inherit}
+  .twk-btn.secondary:hover{background:rgba(0,0,0,.1)}
+
+  .twk-swatch{appearance:none;-webkit-appearance:none;width:56px;height:22px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:6px;padding:0;cursor:default;
+    background:transparent;flex-shrink:0}
+  .twk-swatch::-webkit-color-swatch-wrapper{padding:0}
+  .twk-swatch::-webkit-color-swatch{border:0;border-radius:5.5px}
+  .twk-swatch::-moz-color-swatch{border:0;border-radius:5.5px}
+
+  .twk-chips{display:flex;gap:6px}
+  .twk-chip{position:relative;appearance:none;flex:1;min-width:0;height:46px;
+    padding:0;border:0;border-radius:6px;overflow:hidden;cursor:default;
+    box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.06);
+    transition:transform .12s cubic-bezier(.3,.7,.4,1),box-shadow .12s}
+  .twk-chip:hover{transform:translateY(-1px);
+    box-shadow:0 0 0 .5px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.12)}
+  .twk-chip[data-on="1"]{box-shadow:0 0 0 1.5px rgba(0,0,0,.85),
+    0 2px 6px rgba(0,0,0,.15)}
+  .twk-chip>span{position:absolute;top:0;bottom:0;right:0;width:34%;
+    display:flex;flex-direction:column;box-shadow:-1px 0 0 rgba(0,0,0,.1)}
+  .twk-chip>span>i{flex:1;box-shadow:0 -1px 0 rgba(0,0,0,.1)}
+  .twk-chip>span>i:first-child{box-shadow:none}
+  .twk-chip svg{position:absolute;top:6px;left:6px;width:13px;height:13px;
+    filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+`;
+
+// ── useTweaks ───────────────────────────────────────────────────────────────
+// Single source of truth for tweak values. setTweak persists via the host
+// (__edit_mode_set_keys → host rewrites the EDITMODE block on disk).
+function useTweaks(defaults) {
+  const [values, setValues] = React.useState(defaults);
+  // Accepts either setTweak('key', value) or setTweak({ key: value, ... }) so a
+  // useState-style call doesn't write a "[object Object]" key into the persisted
+  // JSON block.
+  const setTweak = React.useCallback((keyOrEdits, val) => {
+    const edits = typeof keyOrEdits === 'object' && keyOrEdits !== null
+      ? keyOrEdits : { [keyOrEdits]: val };
+    setValues((prev) => ({ ...prev, ...edits }));
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits }, '*');
+    // Same-window signal so in-page listeners (deck-stage rail thumbnails)
+    // can react — the parent message only reaches the host, not peers.
+    window.dispatchEvent(new CustomEvent('tweakchange', { detail: edits }));
+  }, []);
+  return [values, setTweak];
+}
+
+// ── TweaksPanel ─────────────────────────────────────────────────────────────
+// Floating shell. Registers the protocol listener BEFORE announcing
+// availability — if the announce ran first, the host's activate could land
+// before our handler exists and the toolbar toggle would silently no-op.
+// The close button posts __edit_mode_dismissed so the host's toolbar toggle
+// flips off in lockstep; the host echoes __deactivate_edit_mode back which
+// is what actually hides the panel.
+function TweaksPanel({ title = 'Tweaks', noDeckControls = false, children }) {
+  const [open, setOpen] = React.useState(false);
+  const dragRef = React.useRef(null);
+  // Auto-inject a rail toggle when a <deck-stage> is on the page. The
+  // toggle drives the deck's per-viewer _railVisible via window message;
+  // state is mirrored from the same localStorage key the deck reads so
+  // the control reflects reality across reloads. The mechanism is the
+  // message — authors who want custom placement can post it directly
+  // and pass noDeckControls to suppress this one.
+  const hasDeckStage = React.useMemo(
+    () => typeof document !== 'undefined' && !!document.querySelector('deck-stage'),
+    [],
+  );
+  // deck-stage enables its rail in connectedCallback, but this panel can
+  // mount before that element has upgraded. The initial read catches the
+  // common case; the listener covers mounting first. (Older deck-stage.js
+  // copies still wait for the host's __omelette_rail_enabled postMessage —
+  // same listener handles those.)
+  const [railEnabled, setRailEnabled] = React.useState(
+    () => hasDeckStage && !!document.querySelector('deck-stage')?._railEnabled,
+  );
+  React.useEffect(() => {
+    if (!hasDeckStage || railEnabled) return undefined;
+    const onMsg = (e) => {
+      if (e.data && e.data.type === '__omelette_rail_enabled') setRailEnabled(true);
+    };
+    window.addEventListener('message', onMsg);
+    return () => window.removeEventListener('message', onMsg);
+  }, [hasDeckStage, railEnabled]);
+  const [railVisible, setRailVisible] = React.useState(() => {
+    try { return localStorage.getItem('deck-stage.railVisible') !== '0'; } catch (e) { return true; }
+  });
+  const toggleRail = (on) => {
+    setRailVisible(on);
+    window.postMessage({ type: '__deck_rail_visible', on }, '*');
+  };
+  const offsetRef = React.useRef({ x: 16, y: 16 });
+  const PAD = 16;
+
+  const clampToViewport = React.useCallback(() => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const w = panel.offsetWidth, h = panel.offsetHeight;
+    const maxRight = Math.max(PAD, window.innerWidth - w - PAD);
+    const maxBottom = Math.max(PAD, window.innerHeight - h - PAD);
+    offsetRef.current = {
+      x: Math.min(maxRight, Math.max(PAD, offsetRef.current.x)),
+      y: Math.min(maxBottom, Math.max(PAD, offsetRef.current.y)),
+    };
+    panel.style.right = offsetRef.current.x + 'px';
+    panel.style.bottom = offsetRef.current.y + 'px';
+  }, []);
+
+  React.useEffect(() => {
+    if (!open) return;
+    clampToViewport();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', clampToViewport);
+      return () => window.removeEventListener('resize', clampToViewport);
+    }
+    const ro = new ResizeObserver(clampToViewport);
+    ro.observe(document.documentElement);
+    return () => ro.disconnect();
+  }, [open, clampToViewport]);
+
+  React.useEffect(() => {
+    const onMsg = (e) => {
+      const t = e?.data?.type;
+      if (t === '__activate_edit_mode') setOpen(true);
+      else if (t === '__deactivate_edit_mode') setOpen(false);
+    };
+    window.addEventListener('message', onMsg);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  const dismiss = () => {
+    setOpen(false);
+    window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+  };
+
+  const onDragStart = (e) => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const r = panel.getBoundingClientRect();
+    const sx = e.clientX, sy = e.clientY;
+    const startRight = window.innerWidth - r.right;
+    const startBottom = window.innerHeight - r.bottom;
+    const move = (ev) => {
+      offsetRef.current = {
+        x: startRight - (ev.clientX - sx),
+        y: startBottom - (ev.clientY - sy),
+      };
+      clampToViewport();
+    };
+    const up = () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+  };
+
+  if (!open) return null;
+  return (
+    <>
+      <style>{__TWEAKS_STYLE}</style>
+      <div ref={dragRef} className="twk-panel" data-noncommentable=""
+           style={{ right: offsetRef.current.x, bottom: offsetRef.current.y }}>
+        <div className="twk-hd" onMouseDown={onDragStart}>
+          <b>{title}</b>
+          <button className="twk-x" aria-label="Close tweaks"
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={dismiss}>✕</button>
+        </div>
+        <div className="twk-body">
+          {children}
+          {hasDeckStage && railEnabled && !noDeckControls && (
+            <TweakSection label="Deck">
+              <TweakToggle label="Thumbnail rail" value={railVisible} onChange={toggleRail} />
+            </TweakSection>
+          )}
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ── Layout helpers ──────────────────────────────────────────────────────────
+
+function TweakSection({ label, children }) {
+  return (
+    <>
+      <div className="twk-sect">{label}</div>
+      {children}
+    </>
+  );
+}
+
+function TweakRow({ label, value, children, inline = false }) {
+  return (
+    <div className={inline ? 'twk-row twk-row-h' : 'twk-row'}>
+      <div className="twk-lbl">
+        <span>{label}</span>
+        {value != null && <span className="twk-val">{value}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+// ── Controls ────────────────────────────────────────────────────────────────
+
+function TweakSlider({ label, value, min = 0, max = 100, step = 1, unit = '', onChange }) {
+  return (
+    <TweakRow label={label} value={`${value}${unit}`}>
+      <input type="range" className="twk-slider" min={min} max={max} step={step}
+             value={value} onChange={(e) => onChange(Number(e.target.value))} />
+    </TweakRow>
+  );
+}
+
+function TweakToggle({ label, value, onChange }) {
+  return (
+    <div className="twk-row twk-row-h">
+      <div className="twk-lbl"><span>{label}</span></div>
+      <button type="button" className="twk-toggle" data-on={value ? '1' : '0'}
+              role="switch" aria-checked={!!value}
+              onClick={() => onChange(!value)}><i /></button>
+    </div>
+  );
+}
+
+function TweakRadio({ label, value, options, onChange }) {
+  const trackRef = React.useRef(null);
+  const [dragging, setDragging] = React.useState(false);
+  // The active value is read by pointer-move handlers attached for the lifetime
+  // of a drag — ref it so a stale closure doesn't fire onChange for every move.
+  const valueRef = React.useRef(value);
+  valueRef.current = value;
+
+  // Segments wrap mid-word once per-segment width runs out. The track is
+  // ~248px (280 panel − 28 body pad − 4 seg pad), each button loses 12px
+  // to its own padding, and 11.5px system-ui averages ~6.3px/char — so 2
+  // options fit ~16 chars each, 3 fit ~10. Past that (or >3 options), fall
+  // back to a dropdown rather than wrap.
+  const labelLen = (o) => String(typeof o === 'object' ? o.label : o).length;
+  const maxLen = options.reduce((m, o) => Math.max(m, labelLen(o)), 0);
+  const fitsAsSegments = maxLen <= ({ 2: 16, 3: 10 }[options.length] ?? 0);
+  if (!fitsAsSegments) {
+    // <select> emits strings — map back to the original option value so the
+    // fallback stays type-preserving (numbers, booleans) like the segment path.
+    const resolve = (s) => {
+      const m = options.find((o) => String(typeof o === 'object' ? o.value : o) === s);
+      return m === undefined ? s : typeof m === 'object' ? m.value : m;
+    };
+    return <TweakSelect label={label} value={value} options={options}
+                        onChange={(s) => onChange(resolve(s))} />;
+  }
+  const opts = options.map((o) => (typeof o === 'object' ? o : { value: o, label: o }));
+  const idx = Math.max(0, opts.findIndex((o) => o.value === value));
+  const n = opts.length;
+
+  const segAt = (clientX) => {
+    const r = trackRef.current.getBoundingClientRect();
+    const inner = r.width - 4;
+    const i = Math.floor(((clientX - r.left - 2) / inner) * n);
+    return opts[Math.max(0, Math.min(n - 1, i))].value;
+  };
+
+  const onPointerDown = (e) => {
+    setDragging(true);
+    const v0 = segAt(e.clientX);
+    if (v0 !== valueRef.current) onChange(v0);
+    const move = (ev) => {
+      if (!trackRef.current) return;
+      const v = segAt(ev.clientX);
+      if (v !== valueRef.current) onChange(v);
+    };
+    const up = () => {
+      setDragging(false);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+
+  return (
+    <TweakRow label={label}>
+      <div ref={trackRef} role="radiogroup" onPointerDown={onPointerDown}
+           className={dragging ? 'twk-seg dragging' : 'twk-seg'}>
+        <div className="twk-seg-thumb"
+             style={{ left: `calc(2px + ${idx} * (100% - 4px) / ${n})`,
+                      width: `calc((100% - 4px) / ${n})` }} />
+        {opts.map((o) => (
+          <button key={o.value} type="button" role="radio" aria-checked={o.value === value}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakSelect({ label, value, options, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <select className="twk-field" value={value} onChange={(e) => onChange(e.target.value)}>
+        {options.map((o) => {
+          const v = typeof o === 'object' ? o.value : o;
+          const l = typeof o === 'object' ? o.label : o;
+          return <option key={v} value={v}>{l}</option>;
+        })}
+      </select>
+    </TweakRow>
+  );
+}
+
+function TweakText({ label, value, placeholder, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <input className="twk-field" type="text" value={value} placeholder={placeholder}
+             onChange={(e) => onChange(e.target.value)} />
+    </TweakRow>
+  );
+}
+
+function TweakNumber({ label, value, min, max, step = 1, unit = '', onChange }) {
+  const clamp = (n) => {
+    if (min != null && n < min) return min;
+    if (max != null && n > max) return max;
+    return n;
+  };
+  const startRef = React.useRef({ x: 0, val: 0 });
+  const onScrubStart = (e) => {
+    e.preventDefault();
+    startRef.current = { x: e.clientX, val: value };
+    const decimals = (String(step).split('.')[1] || '').length;
+    const move = (ev) => {
+      const dx = ev.clientX - startRef.current.x;
+      const raw = startRef.current.val + dx * step;
+      const snapped = Math.round(raw / step) * step;
+      onChange(clamp(Number(snapped.toFixed(decimals))));
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  return (
+    <div className="twk-num">
+      <span className="twk-num-lbl" onPointerDown={onScrubStart}>{label}</span>
+      <input type="number" value={value} min={min} max={max} step={step}
+             onChange={(e) => onChange(clamp(Number(e.target.value)))} />
+      {unit && <span className="twk-num-unit">{unit}</span>}
+    </div>
+  );
+}
+
+// Relative-luminance contrast pick — checkmarks drawn over a swatch need to
+// read on both #111 and #fafafa without per-option configuration. Hex input
+// only (#rgb / #rrggbb); named or rgb()/hsl() colors fall through to "light".
+function __twkIsLight(hex) {
+  const h = String(hex).replace('#', '');
+  const x = h.length === 3 ? h.replace(/./g, (c) => c + c) : h.padEnd(6, '0');
+  const n = parseInt(x.slice(0, 6), 16);
+  if (Number.isNaN(n)) return true;
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return r * 299 + g * 587 + b * 114 > 148000;
+}
+
+const __TwkCheck = ({ light }) => (
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <path d="M3 7.2 5.8 10 11 4.2" fill="none" strokeWidth="2.2"
+          strokeLinecap="round" strokeLinejoin="round"
+          stroke={light ? 'rgba(0,0,0,.78)' : '#fff'} />
+  </svg>
+);
+
+// TweakColor — curated color/palette picker. Each option is either a single
+// hex string or an array of 1-5 hex strings; the card adapts — a lone color
+// renders solid, a palette renders colors[0] as the hero (left ~2/3) with the
+// rest stacked in a sharp column on the right. onChange emits the
+// option in the shape it was passed (string stays string, array stays array).
+// Without options it falls back to the native color input for back-compat.
+function TweakColor({ label, value, options, onChange }) {
+  if (!options || !options.length) {
+    return (
+      <div className="twk-row twk-row-h">
+        <div className="twk-lbl"><span>{label}</span></div>
+        <input type="color" className="twk-swatch" value={value}
+               onChange={(e) => onChange(e.target.value)} />
+      </div>
+    );
+  }
+  // Native <input type=color> emits lowercase hex per the HTML spec, so
+  // compare case-insensitively. String() guards JSON.stringify(undefined),
+  // which returns the primitive undefined (no .toLowerCase).
+  const key = (o) => String(JSON.stringify(o)).toLowerCase();
+  const cur = key(value);
+  return (
+    <TweakRow label={label}>
+      <div className="twk-chips" role="radiogroup">
+        {options.map((o, i) => {
+          const colors = Array.isArray(o) ? o : [o];
+          const [hero, ...rest] = colors;
+          const sup = rest.slice(0, 4);
+          const on = key(o) === cur;
+          return (
+            <button key={i} type="button" className="twk-chip" role="radio"
+                    aria-checked={on} data-on={on ? '1' : '0'}
+                    aria-label={colors.join(', ')} title={colors.join(' · ')}
+                    style={{ background: hero }}
+                    onClick={() => onChange(o)}>
+              {sup.length > 0 && (
+                <span>
+                  {sup.map((c, j) => <i key={j} style={{ background: c }} />)}
+                </span>
+              )}
+              {on && <__TwkCheck light={__twkIsLight(hero)} />}
+            </button>
+          );
+        })}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakButton({ label, onClick, secondary = false }) {
+  return (
+    <button type="button" className={secondary ? 'twk-btn secondary' : 'twk-btn'}
+            onClick={onClick}>{label}</button>
+  );
+}
+
+Object.assign(window, {
+  useTweaks, TweaksPanel, TweakSection, TweakRow,
+  TweakSlider, TweakToggle, TweakRadio, TweakSelect,
+  TweakText, TweakNumber, TweakColor, TweakButton,
+});
+
+</script>
+<script type="text/babel" id="cv-tweaks">
+// Tweaks for the candidate-view wireframes
+const { useEffect } = React;
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accent": "magenta",
+  "density": "comfortable",
+  "showAnnotations": true,
+  "showStickyNotes": true,
+  "scoreStyle": "bars",
+  "handwriting": "caveat"
+}/*EDITMODE-END*/;
+
+function CandidateTweaks() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  // Apply tweaks to :root
+  useEffect(() => {
+    const root = document.documentElement;
+    const accentMap = {
+      magenta: { primary: '#ec137b', secondary: '#8a27e8' },
+      violet:  { primary: '#8a27e8', secondary: '#ec137b' },
+      blue:    { primary: '#147cf6', secondary: '#8a27e8' },
+      mono:    { primary: '#1b1f2a', secondary: '#5a6173' },
+    };
+    const a = accentMap[t.accent] || accentMap.magenta;
+    root.style.setProperty('--magenta', a.primary);
+    root.style.setProperty('--violet', a.secondary);
+
+    // Density: tweak page padding & gap
+    if (t.density === 'compact') {
+      root.style.setProperty('--card-pad', '10px 12px');
+      document.body.style.fontSize = '14px';
+    } else if (t.density === 'roomy') {
+      document.body.style.fontSize = '17px';
+    } else {
+      document.body.style.fontSize = '16px';
+    }
+
+    // Annotations
+    document.querySelectorAll('.anno, .arrow-anno, .scribble').forEach(el => {
+      el.style.display = t.showAnnotations ? '' : 'none';
+    });
+
+    // Sticky notes
+    document.querySelectorAll('.sticky').forEach(el => {
+      el.style.display = t.showStickyNotes ? '' : 'none';
+    });
+
+    // Handwriting font
+    const handMap = {
+      caveat: "'Caveat', cursive",
+      kalam: "'Kalam', cursive",
+      architects: "'Architects Daughter', cursive",
+      patrick: "'Patrick Hand', cursive",
+    };
+    root.style.setProperty('--hand', handMap[t.handwriting] || handMap.caveat);
+  }, [t]);
+
+  const accentOptions = [
+    ['#ec137b', '#8a27e8'],
+    ['#8a27e8', '#ec137b'],
+    ['#147cf6', '#8a27e8'],
+    ['#1b1f2a', '#5a6173'],
+  ];
+  const accentByKey = { magenta: 0, violet: 1, blue: 2, mono: 3 };
+  const keyByIdx = ['magenta', 'violet', 'blue', 'mono'];
+
+  return (
+    <TweaksPanel title="Wireframe tweaks">
+      <TweakSection label="Brand accent">
+        <TweakColor
+          label="Accent"
+          value={accentOptions[accentByKey[t.accent] ?? 0]}
+          options={accentOptions}
+          onChange={(v) => {
+            const idx = accentOptions.findIndex((opt) => opt[0] === v[0] && opt[1] === v[1]);
+            setTweak('accent', keyByIdx[idx >= 0 ? idx : 0]);
+          }}
+        />
+      </TweakSection>
+
+      <TweakSection label="Layout">
+        <TweakRadio
+          label="Density"
+          value={t.density}
+          options={[
+            { value: 'compact', label: 'Compact' },
+            { value: 'comfortable', label: 'Comfy' },
+            { value: 'roomy', label: 'Roomy' },
+          ]}
+          onChange={(v) => setTweak('density', v)}
+        />
+      </TweakSection>
+
+      <TweakSection label="Vibe">
+        <TweakToggle
+          label="Pencil annotations"
+          value={t.showAnnotations}
+          onChange={(v) => setTweak('showAnnotations', v)}
+        />
+        <TweakToggle
+          label="Sticky notes"
+          value={t.showStickyNotes}
+          onChange={(v) => setTweak('showStickyNotes', v)}
+        />
+        <TweakSelect
+          label="Handwriting"
+          value={t.handwriting}
+          options={[
+            { value: 'caveat', label: 'Caveat (rounded)' },
+            { value: 'kalam', label: 'Kalam (heavier)' },
+            { value: 'architects', label: 'Architects Daughter' },
+            { value: 'patrick', label: 'Patrick Hand' },
+          ]}
+          onChange={(v) => setTweak('handwriting', v)}
+        />
+      </TweakSection>
+
+      <TweakSection label="Jump to direction">
+        {['d1','d2','d3','d4'].map((d, i) => (
+          <TweakButton
+            key={d}
+            label={`${i+1} · ${['Verdict-led','Journey','Benchmark split','Evidence cinema'][i]}`}
+            onClick={() => {
+              document.querySelectorAll('.dir-switch button').forEach(b => {
+                if (b.dataset.dir === d) b.click();
+              });
+            }}
+          />
+        ))}
+      </TweakSection>
+    </TweaksPanel>
+  );
+}
+
+// Inject font links if needed
+(function() {
+  const extra = document.createElement('link');
+  extra.rel = 'stylesheet';
+  extra.href = 'https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Architects+Daughter&display=swap';
+  document.head.appendChild(extra);
+})();
+
+const tweakRoot = document.createElement('div');
+document.body.appendChild(tweakRoot);
+ReactDOM.createRoot(tweakRoot).render(<CandidateTweaks />);
+
+</script>
+
+<script>
+// Direction switcher
+(function() {
+  const buttons = document.querySelectorAll('.dir-switch button');
+  const dirs = document.querySelectorAll('.direction');
+  function show(id) {
+    buttons.forEach(b => b.classList.toggle('active', b.dataset.dir === id));
+    dirs.forEach(d => d.classList.toggle('show', d.id === id));
+    try { localStorage.setItem('cv_dir', id); } catch(e){}
+    window.scrollTo({top: 0, behavior: 'instant'});
+  }
+  buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.dir)));
+  try {
+    const saved = localStorage.getItem('cv_dir');
+    if (saved && document.getElementById(saved)) show(saved);
+  } catch(e){}
+
+  // Keyboard 1-4
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key >= '1' && e.key <= '4') {
+      const id = 'd' + e.key;
+      if (document.getElementById(id)) show(id);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
